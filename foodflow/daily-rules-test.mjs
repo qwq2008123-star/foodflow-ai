@@ -1,0 +1,47 @@
+import {DatabaseSync} from 'node:sqlite'
+import assert from 'node:assert/strict'
+import {dailyService} from './daily.mjs'
+const db=new DatabaseSync(':memory:')
+const api=dailyService(db,()=>{})
+const read=(demo=true)=>api({action:'get',demo})
+function send(action,params={},d=read()){
+ return api({action,demo:d.demo,date:d.date,rev:d.rev,...params})
+}
+const base=send('start')
+assert.deepEqual([base.total,base.am,base.pm,base.missing,base.add],[10400,6,3,5,6])
+assert.deepEqual(base.draft.items.map(i=>i.qty),[294,322.4,323.2])
+assert.equal(base.assignments.length,7)
+const apply=send('approve')
+assert.ok(apply.approved)
+const change={id:base.orders[0].id,qty:2800,parts:[800,700,500,600,200]}
+assert.ok(send('cancel',change,base).error)
+assert.ok(send('cancel',{...change,qty:2801}).error)
+const preview=send('preview',change)
+assert.equal(preview.proposal.sunk,15200)
+assert.equal(preview.proposal.avoided,18400)
+assert.equal(read().total,10400)
+const after=send('cancel',change)
+assert.deepEqual([after.total,after.dinner,after.pm,after.committed],[7600,800,1,2000])
+assert.equal(after.approved,null)
+assert.equal(after.cases[0].handoff.length,5)
+assert.equal(after.draft.items[0].qty,206)
+assert.ok(send('cancel',change).error)
+assert.ok(send('handoff',{index:0,caseId:after.cases[0].caseId}).error)
+assert.equal(send('support').add,0)
+assert.equal(read(false).orders.length,0)
+const book={action:'book',name:'甲',kind:'学校',lunch:500,dinner:200}
+assert.ok(api(book).id)
+assert.ok(api(book).error)
+const local=send('start',{},read(false))
+assert.equal(local.total,700)
+const roster=local.roster.map(([n,k])=>[n,k])
+roster[5]=[5,0]
+const shortage=send('settings',{inventory:local.inventory,roster},local)
+assert.equal(shortage.add,1)
+assert.equal(shortage.missing,0)
+assert.equal(send('support',{},shortage).add,1)
+const part=send('cancel',{id:local.orders[0].id,qty:100,parts:[100,0,0,0,0]},read(false))
+assert.equal(part.pm,1)
+assert.equal(part.cases[0].trips,0)
+assert.ok(send('reset',{},part).error)
+console.log('份数、采购、技能、上报、并发版本、部分退餐、演示隔离通过')

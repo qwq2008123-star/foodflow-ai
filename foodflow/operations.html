@@ -1,0 +1,369 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>食忆 · 自主运营中心</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.6 -apple-system,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums;color:#e8f4ff;background:radial-gradient(ellipse at 35% 0,#122b40,transparent 64%),#071422;--edge:#243d51;--soft:#99b2c7;--mint:#60e6ce;--amber:#ffc178;color-scheme:dark}
+header,.row,.tools,.head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row,.head{justify-content:space-between}
+header{padding:14px 3.4%;background:#0b1b2b;border-bottom:1px solid var(--edge)}header b{font-size:18px}header a{color:#bfd4e8}
+main{max-width:1560px;margin:auto;padding:24px 3.4% 70px}
+h1,h2,h3,p{margin:0}h1{font-size:25px}h2{font-size:17px}h3{font-size:15px}small,.muted{font-size:12px;color:var(--soft)}
+button,a,input,select{font:inherit;text-decoration:none;border-radius:8px;padding:8px 13px;color:inherit;background:#11293d;border:1px solid #31506a}
+button,a,select{cursor:pointer}button:hover,a:hover{border-color:var(--mint)}button:disabled{opacity:.55;cursor:default}
+.primary{background:var(--mint);color:#002125;border-color:var(--mint);font-weight:650}
+.warn{color:var(--amber)}.ok{color:var(--mint)}
+.danger{color:#ffbd8b;background:#3e2b26;border:1px solid #774a36}
+input,select{background:#091b2b;min-width:0;width:100%}input[type=number]{width:88px;padding:6px 8px}
+section,dialog,.metric{background:#0e2032;border:1px solid var(--edge);border-radius:14px;overflow:hidden}
+section,.metrics{margin-top:16px}
+.head,.pad{padding:15px 18px}.head{border-bottom:1px solid var(--edge)}.head button,td button{font-size:13px;padding:6px 10px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.metric{padding:14px 18px;background:linear-gradient(125deg,#142e44,#0f2132)}
+.metric b{font-size:27px;font-weight:600;display:block;line-height:1.45}.metric span{font-size:14px;margin-left:6px;font-weight:normal}
+.columns{display:grid;grid-template-columns:1.32fr 1fr;gap:16px;align-items:start}.columns>*{min-width:0}
+.scroll{overflow:auto}table{border-collapse:collapse;white-space:nowrap;width:100%;text-align:right;font-size:13px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--edge)}th{font-size:12px;color:var(--soft);font-weight:500;background:#0c1d2e}
+td:first-child,th:first-child{text-align:left;padding-left:18px}td:last-child,th:last-child{padding-right:18px}tr:last-child td{border:0}
+td small{display:block}td b{font-weight:600}
+.chip{display:inline-block;padding:3px 9px;border-radius:6px;font-size:12px;white-space:nowrap;background:#163d43;color:var(--mint)}
+.chip.warn{color:var(--amber);background:#43352c}.alert{padding:13px 18px;background:#322a28;color:#ffcf95;border-top:1px solid #684b35}
+.alert p{font-size:13px;margin:6px 0}.foot{padding:11px 18px;font-size:12px;color:var(--soft);border-top:1px solid var(--edge)}
+.flow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;overflow:auto}
+.node{white-space:nowrap}.node i{font-style:normal;display:inline-block;margin-right:7px;color:var(--mint)}.flow em{height:1px;background:#2d6067;min-width:10px;flex:1}
+.task{display:grid;grid-template-columns:78px 1fr auto;gap:10px;align-items:center;border-bottom:1px solid var(--edge);padding:12px 18px;font-size:13px}
+.task:last-child{border:0}.task div{color:#bcd2e4}
+dialog{color:inherit;margin:auto;width:min(610px,95vw);padding:0;max-height:90dvh;overflow:auto}dialog::backdrop{background:#030c16bd;backdrop-filter:blur(3px)}
+label{display:block;color:#bbd2e6;font-size:13px}label input,label select{display:block;margin-top:5px}label input[type=number]{width:100%}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px 18px}.fields .wide{grid-column:1/-1}
+#notice{position:fixed;z-index:99;bottom:18px;left:50%;transform:translateX(-50%);background:#184247;border-radius:10px;padding:10px 18px}#notice:empty{display:none}
+dialog .warn{white-space:normal}.scroll input{width:75px}.note{padding:12px 18px;color:#abccde;font-size:13px}
+#work .row{padding:13px 18px;border-bottom:1px solid var(--edge)}.stub{padding:30px 15px;text-align:center;color:#a6bfd1}
+@media(max-width:1050px){.columns{grid-template-columns:1fr;gap:0}.metrics{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){main{padding:15px 10px 60px}header{padding:12px}header b{font-size:16px}h1{font-size:21px}.metric{padding:10px}.metric b{font-size:21px}.metrics{gap:8px}.tools{gap:6px}.head,.pad{padding:12px}.task{padding:10px;gap:6px;grid-template-columns:60px 1fr auto}button,a{font-size:13px;padding:7px 9px}}
+#workshop:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(265px,26%);align-items:stretch}
+#workshop .scene{position:relative;min-height:clamp(245px,20vw,340px);background:#081829}
+#workshop iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity .24s}
+#workshop .scene.ready iframe{opacity:1}
+#workshop .scene:not(.ready):before{content:"正在加载 3D 车间…";position:absolute;inset:45% 0 auto;text-align:center;color:var(--soft)}
+#workshop .caption{position:absolute;top:12px;left:14px;background:#0a1c30e8;padding:5px 10px;border-radius:6px;font-size:12px;color:#e7fbff}
+#workshop .summary{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:18px 21px;background:linear-gradient(140deg,#142f44,#0b2033)}
+#livePhase{font-size:22px;line-height:1.3;color:var(--mint)}
+#liveText{color:#c9dce9;min-height:44px}
+#workshop .summary .tools>*{padding:6px 10px;font-size:13px}
+#workshop .summary a{border-color:#346078}
+#stageLine{height:4px;overflow:hidden;border-radius:3px;background:#243e52}
+#stageLine i{display:block;height:100%;background:var(--mint);width:0;transition:width .25s}
+#stageLine[hidden]{display:none}
+@media(max-width:775px){#workshop:not([hidden]){grid-template-columns:1fr}#workshop .scene{min-height:205px}#workshop .summary{padding:14px;gap:7px}#livePhase{font-size:18px}#liveText{min-height:0}}
+/* 一键演示：仅 /demo 使用。隔离示例数据，不改动本机订单。 */
+body.tourMode header{display:none}
+body.tourMode main{padding-top:18px}
+#tour{--edge:#29485c;max-width:1490px;margin:0 auto;background:linear-gradient(130deg,#0d2a3b,#0b1d30 58%,#101f38);border-color:#2b5368;border-radius:0 0 18px 18px;box-shadow:0 18px 50px #020b1859;position:sticky;top:0;z-index:20}
+#tour[hidden]{display:none}
+#tour .tourTop{display:flex;align-items:center;gap:16px 22px;flex-wrap:wrap;padding:14px 3.4% 11px}
+#tour .tourBrand{display:flex;align-items:center;gap:10px;margin-right:4px}
+#tour .tourBrand svg{width:31px;height:34px;flex:none}
+#tour .tourBrand b{display:block;font-size:17px;line-height:1.25;white-space:nowrap}
+#tour .tourBrand b span{color:var(--mint);font-weight:600;margin-left:7px;padding-left:10px;border-left:1px solid #36576c}
+#tour .tourBrand small{display:block;color:#8fb6c9;font-size:11px;margin-top:2px;white-space:nowrap}
+#tourSteps{display:flex;align-items:center;gap:5px;flex-wrap:wrap;flex:1;min-width:260px}
+#tourSteps .ts{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;border:1px solid #27445a;background:#0a1a2b;color:#819cb3;font-size:12px;white-space:nowrap;transition:.2s}
+#tourSteps .ts i{font-style:normal;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#142d42;color:#8aa9bf;font-size:10px;font-weight:700}
+#tourSteps .ts.now{border-color:#4adcc8;background:#0f3a3e;color:#b9fff3;box-shadow:0 0 0 3px #45e6cf12}
+#tourSteps .ts.now i{background:#54ecd2;color:#05221f}
+#tourSteps .ts.done{border-color:#285463;color:#8ddacc}
+#tourSteps .ts.done i{background:#173f46;color:#61e7ce}
+#tour .tourActions{display:flex;align-items:center;gap:7px;margin-left:auto}
+#tour .tourActions button,#tour .tourActions a{padding:5px 11px;font-size:12px;border-radius:7px;border:1px solid #315066;background:#10283d;color:#cfe3f1;white-space:nowrap}
+#tour .tourActions button{cursor:pointer}
+#tour .tourActions button:hover,#tour .tourActions a:hover{border-color:var(--mint);color:var(--mint)}
+#tour .tourActions button:disabled{opacity:.45;cursor:default}
+#tour .tourNow{display:flex;align-items:flex-start;gap:11px;margin:0 3.4%;padding:11px 0 13px;border-top:1px solid #224155}
+#tour .tourPulse{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px #4ee7c422;margin-top:6px;flex:none;animation:tourPulse 1.8s ease-in-out infinite}
+#tour[data-tone=warn] .tourPulse{background:var(--amber);box-shadow:0 0 0 4px #ffbd6822}
+#tour[data-tone=done] .tourPulse{background:#67e8a5;box-shadow:0 0 0 4px #67e8a522;animation:none}
+#tour[data-paused=true] .tourPulse{background:#8aa4b8;box-shadow:none;animation:none}
+#tour .tourCopy{min-width:0;flex:1}
+#tour .tourCopy strong{display:block;font-size:15px;font-weight:650;color:#effcff;line-height:1.55}
+#tour .tourCopy p{margin:2px 0 0;color:#b2d0de;font-size:13px;line-height:1.65}
+#tour .tourCount{font-size:11px;letter-spacing:.1em;color:#7da1b7;margin-left:8px;padding-top:3px;white-space:nowrap}
+@keyframes tourPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.78)}}
+@media(max-width:1000px){#tour .tourBrand small{display:none}#tourSteps{order:3;flex-basis:100%}#tour .tourActions{margin-left:0}}
+@media(max-width:640px){#tour{border-radius:0 0 12px 12px}#tour .tourTop{padding:11px 12px 8px;gap:9px}#tour .tourBrand b{font-size:15px}#tour .tourBrand svg{width:26px;height:29px}#tourSteps{gap:4px;min-width:0}#tourSteps .ts{padding:3px 7px;font-size:11px}#tour .tourActions{margin-left:auto}#tour .tourNow{margin:0 12px;padding:9px 0 10px}#tour .tourCopy strong{font-size:14px}#tour .tourCopy p{font-size:12px}#tour .tourCount{display:none}body.tourMode main{padding-top:12px}}
+@media(prefers-reduced-motion:reduce){#tour .tourPulse{animation:none}}
+</style>
+<header><div class="tools"><a href="/">← 功能总览</a><a href="/desk">实时接单台</a><a href="/command">三维指挥</a><b>食忆　<span class="ok">自主运营中心</span></b></div><div class="tools"><small id="net">连接中</small><a id="mode"></a><a id="twin" target="_blank" rel="noopener">三维联动 ↗</a></div></header>
+<section id="tour" hidden aria-label="一键演示导览" data-tone="" data-paused="false">
+ <div class="tourTop">
+  <div class="tourBrand"><svg viewBox="0 0 40 42" fill="none" stroke="#45e6cf" stroke-width="2.4" stroke-linejoin="round"><path d="M20 2 37 11.5V30L20 40 3 30V11.5Z M3 11.5 20 21 37 11.5M20 21V40"/><path d="M3 11.5 20 2 37 11.5 20 21Z" fill="#45e6cf"/></svg><div><b>食忆<span>一键演示 · 全自动运营</span></b><small>隔离示例数据 · 不改动本机订单</small></div></div>
+  <div id="tourSteps" aria-label="演示进度"><span class="ts" data-step="0"><i>1</i>接单核算</span><span class="ts" data-step="1"><i>2</i>人员补位</span><span class="ts" data-step="2"><i>3</i>突发退餐</span><span class="ts" data-step="3"><i>4</i>自动重排</span></div>
+  <div class="tourActions"><button id="tourPause" type="button">暂停导览</button><button id="tourReplay" type="button">重播</button><a href="/">退出去看板</a></div>
+ </div>
+ <div class="tourNow"><span class="tourPulse" aria-hidden="true"></span><div class="tourCopy"><strong id="tourTitle" aria-live="polite">正在准备演示…</strong><p id="tourText"></p></div><span class="tourCount" id="tourCount"></span></div>
+</section>
+<main><div class="row"><div><h1>今日团餐调度</h1><small id="date"></small></div><div class="tools" id="tools"></div></div><section id="workshop" hidden>
+<div class="scene"><iframe title="中央厨房机械臂实时推演" id="kitchen" tabindex="-1"></iframe><span class="caption">中央厨房 · 包装线　3D 实时推演</span></div>
+<div class="summary"><div class="row"><h2>中央厨房</h2><small id="liveSpeed"></small></div><strong id="livePhase">正在加载车间</strong><p id="liveText"></p><div id="stageLine" hidden><i id="stageBar"></i></div>
+<div class="tools"><button id="bookNow" class="primary">＋ 今日订餐</button><a id="expandLine" target="_blank" rel="noopener">三维全景 ↗</a></div></div></section>
+<div id="main" aria-live="polite"></div></main>
+<dialog id="modal"><form id="form"><div class="head"><h2 id="title"></h2><button type="button" id="close">关闭</button></div><div id="body"></div><p class="warn note" id="error"></p><div class="row pad"><small id="tip"></small><button id="submit" class="primary">保存</button></div></form></dialog><div id="notice" role="status"></div>
+<script type="module">
+const $=s=>document.getElementById(s),fmt=n=>n.toLocaleString('zh-CN',{maximumFractionDigits:2}),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const tour=location.pathname==='/demo'
+const demo=tour||!['#local','#new'].includes(location.hash)
+let d,rev,timer,submit,opened=false
+const clock=t=>new Date(t).toLocaleTimeString('zh-CN',{hour12:false})
+const money=n=>'¥'+fmt(n)
+const btn=(id,label,css='')=>'<button id="'+id+'" class="'+css+'">'+label+'</button>'
+const table=(headers,rows)=>'<div class="scroll"><table><thead><tr>'+headers.split(' ').map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+const block=(title,tools,body)=>'<section><div class="head"><h2>'+title+'</h2>'+tools+'</div>'+body+'</section>'
+const badge=(label,warn=false)=>'<span class="chip '+(warn?'warn':'')+'">'+label+'</span>'
+const num=(id,value)=>'<input type="number" min="0" required id="'+id+'" value="'+value+'">'
+const value=id=>$(id).valueAsNumber
+const metric=(title,n,unit,note,css='')=>'<div class="metric">'+title+'<b class="'+css+'">'+fmt(n)+'<span>'+unit+'</span></b><small>'+note+'</small></div>'
+function toast(msg){$('notice').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>$('notice').textContent='',3600)}
+async function api(action,params={}){
+ const result=await fetch('/daily',{method:'POST',headers:{'X-Food':'1','Content-Type':'application/json'},body:JSON.stringify({demo,action,rev:d?.rev,date:d?.date,...params})})
+ const data=await result.json()
+ if(data.error)throw Error(data.error)
+ return data
+}
+function sendPlan(){
+ if(!d?.running)return
+ $('kitchen').contentWindow.postMessage({type:'kitchen-plan',plan:d},location.origin)
+}
+function workshop(){
+ $('workshop').hidden=!d.running
+ const frame=$('kitchen')
+ if(!d.running){frame.parentElement.classList.remove('ready');frame.removeAttribute('src');return}
+ $('expandLine').href=$('twin').href
+ $('bookNow').hidden=d.total>0
+ if(!frame.hasAttribute('src')){
+  $('livePhase').textContent='正在加载车间';$('liveSpeed').textContent='';$('stageLine').hidden=true
+  $('liveText').textContent=d.total?'正在同步今日生产计划':'暂无订单，首单到达后将自动开工。'
+  frame.src='/kitchen'+(demo?'#daily':'#daily-local')
+ }else sendPlan()
+}
+$('bookNow').onclick=()=>newMeal()
+window.addEventListener('message',e=>{
+ if(e.origin!==location.origin||e.source!==$('kitchen').contentWindow||!d?.running)return
+ const msg=e.data
+ if(msg?.type==='kitchen-ready')return sendPlan()
+ if(msg?.type!=='kitchen-state'||msg.rev!==d.rev)return
+ $('kitchen').parentElement.classList.add('ready')
+ $('livePhase').textContent=msg.phase==='空载巡检'?'等待首单 · 空载巡检':(msg.period==='lunch'?'午餐':'晚餐')+' · '+msg.phase
+ $('liveSpeed').textContent=msg.pace?'节拍 '+msg.pace.toFixed(2)+'×':'暂停生产'
+ $('liveText').textContent=msg.phase==='空载巡检'?'机械臂正在空载巡检。收到今日订餐后自动上料，不计入产量。':msg.message.split(' · 节拍')[0]
+ $('stageLine').hidden=msg.phase!=='净菜加工'
+ $('stageBar').style.width=msg.progress+'%'
+})
+function update(data){
+ if(d&&data.date===d.date&&(data.rev<d.rev||data.rev===d.rev&&JSON.stringify(data.ledger)===JSON.stringify(d.ledger)))return
+ d=data;draw()
+}
+async function act(action,params={},message='计划已更新'){
+ const r=await api(action,params)
+ update(r);toast(message)
+}
+function draw(){
+ const {orders,staff,goods,running}=d
+ const alert=d.reports.find(r=>!r.closed)
+ const target=orders.find(o=>o.dinner>0&&o.kind==='企业')||orders.find(o=>o.dinner>0)
+ $('date').textContent=d.date+'　/　'+(demo?'隔离演示 · 4 家客户 · 14:00 退餐场景':'本机订餐 · 排班与库存初值为示例，请核实')+'　/　'+(running?d.total?'自动运营中':'自动运营中 · 等待首单':'等待启动')
+ $('mode').textContent=demo?'切换本机订单':'进入演示'
+ $('mode').href=demo?'/operations#local':'/operations'
+ $('twin').href=demo?'/command#daily':'/command#daily-local'
+ workshop()
+ $('tools').innerHTML=(running&&demo?btn('reset','重置演示'):'')+(running||!demo?btn('add','＋ 今日订餐'):'')+btn('settings','排班与库存')+(!running?btn('start','▶ 启动自动运营','primary'):target?btn('incident','企业放假 · 晚餐退单','danger'):'')
+ const metrics=metric('计划配送',d.total,'份','午餐 '+fmt(d.lunch)+'　晚餐 '+fmt(d.dinner),'ok')+
+ d.groups.map(g=>metric(g.kind+'配送',g.total,'份','午餐 '+fmt(g.lunch)+'　晚餐 '+fmt(g.dinner))).join('')+
+ metric('到岗人数缺口',d.missing,'人','含技能要求共需支援 '+d.add+' 人',d.add?'warn':'ok')
+ const flow=['接收 '+orders.length+' 单','计算用料','检查库存','核对排班','规划 '+(d.am+d.pm)+' 车次','自动派工'].map(t=>'<span class="node"><i>'+(running&&d.total?'✓':'○')+'</i>'+t+'</span>').join('<em></em>')
+ const orderTable=orders.length?table('客户 午餐 晚餐 合计 午/晚车次 操作',orders.map(o=>['<b>'+esc(o.name)+'</b><small>'+(o.source?'模拟'+esc(o.source)+' · ':'')+o.kind+' · '+(o.original>o.dinner?'已退 '+(o.original-o.dinner)+' 份':running?'已接单':'待启动')+'</small>',fmt(o.lunch),fmt(o.dinner),fmt(o.lunch+o.dinner),Math.ceil(o.lunch/d.cap)+' / '+Math.ceil(o.dinner/d.cap),o.dinner&&running?'<button data-cancel="'+o.id+'">退晚餐</button>':'—'])):'<div class="stub">'+(demo?'启动后将自动接收永钢集团、永联学校、职工食堂、南丰幼儿园的订餐。':running?'正在监听今日订餐，收到订单后自动派工。':'从「今日订餐」录入客户和餐数，启动后自动派工。')+'</div>'
+ const transport=block('订单与运输',badge('午餐 '+d.am+' · 晚餐 '+d.pm+' 车次'),orderTable+'<div class="foot">每车 '+fmt(d.cap)+' 份 · 分客户装车，每餐窗口一车一趟 · 峰值需 '+Math.max(d.am,d.pm)+' 辆车</div>')
+ const people=block('排班与技能',badge(alert?'已上报本机主管台':'到岗核算',!!alert),table('岗位 需要 到岗 独立上岗 缺口',staff.map(r=>[r.name,r.need,r.count,r.skilled+' / '+r.qualified,r.add?'<span class="warn">'+[r.missing?'缺 '+r.missing+' 人':'',r.skillGap?'技能缺 '+r.skillGap+' 人':''].filter(Boolean).join(' · ')+'</span>':'<span class="ok">充足</span>']))+'<div class="foot">独立上岗为可胜任人数 / 岗位要求。人数和技能缺口按同岗较大值补位。</div>')
+ const report=block('主管台',badge(alert?'待跟进':'无未结预警',!!alert),alert?'<div class="alert"><b>人员支援申请 · '+clock(alert.at)+'</b><p>'+alert.alerts.map(esc).join('<br>')+'</p><div class="row"><b>需支援 '+alert.add+' 人</b>'+(alert.requested?(alert.audit?'主管已批准 · 等待到岗核实':btn('auditStaff','主管审核')):btn('support',demo?'模拟批准调班':'登记支援申请'))+'</div></div>':'<div class="note">'+(d.reports.length?'人员预警已解除':'启动后自动上报人数与技能缺口。')+'</div>')
+ const status=d.approved?.receipt?(demo?'模拟已接单':'平台已接单')+' · '+d.approved.receipt:d.approved?.audit?'已批准 · 等待平台接收':d.approved?'待审核':'草稿'
+ const pending=d.reconcile?.find(r=>!r.closed)
+ const review=pending?block('原采购单待核对',btn('settle','登记处理结果'),'<div class="note">'+esc(pending.ref)+' · '+pending.items.map(i=>esc(i.food)+' '+i.qty+' kg').join('、')+'。请核对平台撤单或调整结果，处理前暂停新申请。</div>'):''
+ const ledger=d.ledger
+ const merged=ledger?.rows.length?block('团餐与食材总账',btn('exportPlan','导出总账'),
+  '<div class="note">'+d.date+' 团餐 '+fmt(d.total)+' 份 · '+ledger.tomorrow+' 食材 '+ledger.sources.length+' 单</div>'+
+  ledger.sources.map(o=>'<div class="foot">'+(demo?'模拟 · ':'')+esc(o.source)+' · '+esc(o.name)+' · '+esc(o.due)+' · '+esc(o.lot)+' · 净菜加工 '+o.kg+' kg</div>').join('')+
+  table('日期 商品 需求 退餐占用 调拨 计划采购',ledger.rows.map(r=>[r.date.slice(5),esc(r.food)+'（'+esc(r.unit)+'）',r.need,r.reserved,r.transfer,r.buy]))+
+  '<div class="foot">今日按配方折算，明日按已确认批次汇总。两日独立备货，待复核单暂不计入。采购列含已安排数量，请勿重复下单。</div>'):''
+ const materials=block('用料与采购',d.draft?'<div class="tools">'+btn('download','导出采购单')+(d.approved?badge(status)+(!demo&&!d.approved.audit?btn('auditPurchase','主管审核'):''):btn('approve','登记采购申请'))+'</div>':'',table('原料 每份 需求 库存 退餐占用 需采购',goods.map(g=>[g.food,g.grams+' g',fmt(g.need),fmt(g.stock),fmt(g.reserved),'<b class="ok">'+fmt(g.buy)+'</b>']))+'<div class="foot">'+(d.draft?'自动草稿 '+d.draft.number+' · ':'')+'单位 kg · 示例鸡腿饭配方，鸡腿另备 4%，青菜另备 8%。退餐待核验部分暂不抵扣采购。</div>')
+ const tasks=block('自动派工',badge(d.assignments?.length?(demo?'模拟班组已接收':'已下达本机任务'):'等待订单'),running&&d.assignments?.length?d.assignments.map(t=>'<div class="task"><b>'+t.role+'<small style="display:block">'+clock(t.at)+'</small></b><div>'+esc(t.detail)+'</div>'+badge(t.short?'待支援':'已分配',!!t.short)+'</div>').join(''):'<div class="stub">等待订单</div>')
+ const events=block('运营记录','',d.log.slice(0,16).map(e=>'<div class="task"><small>'+clock(e.at)+'</small><div>'+esc(e.message)+'</div></div>').join('')||'<div class="note">暂无记录</div>')
+ $('main').innerHTML='<div class="metrics">'+metrics+'</div><section class="flow">'+flow+'</section>'+d.cases.map(renderCase).join('')+'<div class="columns"><div>'+transport+review+materials+merged+tasks+'</div><div>'+people+report+events+'</div></div>'
+ $('download')?.addEventListener('click',()=>{
+  const csv=[['单据','日期','品种','采购数量','单位','状态'],...d.draft.items.map(t=>[d.approved?.ref||d.draft.number,d.date,t.food,t.qty,'kg',status])].map(row=>row.join(',')).join('\r\n')
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}))
+  a.download=(demo?'演示-':'')+d.draft.number+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+ })
+ document.querySelectorAll('[data-handoff]').forEach(el=>el.onclick=()=>act('handoff',{caseId:el.dataset.handoff,index:Number(el.dataset.index)},'退餐复核任务已接收').catch(e=>toast(e.message)))
+ $('incident')?.addEventListener('click',()=>cancelOrder(target))
+ document.querySelectorAll('[data-cancel]').forEach(el=>el.onclick=()=>cancelOrder(orders.find(o=>o.id===el.dataset.cancel)))
+ document.querySelectorAll('[data-review]').forEach(el=>el.onclick=()=>act('review',{caseId:el.dataset.review},'主管已接收退餐交接').catch(e=>toast(e.message)))
+}
+const actions=['撤回未采购需求','暂停领料，登记库存复核','暂停后续加工，交质检复核','隔离待判，禁止自动转供','暂停发车，通知调度复核']
+function assessment(c){
+ return table('生产阶段 份数 待办',c.parts.map((q,i)=>[d.stages[i],fmt(q),actions[i]]))+
+ '<div class="note">同菜单晚餐需求 · '+(c.alternatives.map(a=>esc(a.name)+' '+fmt(a.limit)+' 份').join('、')||'暂无')+'。仅供复核，尚未核实接收意愿及可替代量，不自动转供。<br>预计停止投入 <b class="ok">'+money(c.avoided)+'</b> · 已发生成本 '+money(c.sunk)+' · 待核退单费用 '+money(c.fee)+'<br><small>示例成本按五阶段每份 0、5、7、10、11 元估算，完整履约 12 元。停止投入未计入退单费用或回收收益。</small></div>'
+}
+function renderCase(c){
+ const jobs=c.reviewed&&c.handoff?table('责任岗位 交接内容 数量 接收',c.handoff.map(t=>[t.role,actions[t.index],t.qty,t.accepted?badge('已接收'):'<button data-handoff="'+c.caseId+'" data-index="'+t.index+'">接收任务</button>'])):''
+ return block(esc(c.name)+' · 退晚餐 '+fmt(c.qty)+' 份',c.reviewed?badge('主管已接收 · 未放行'):('<button data-review="'+c.caseId+'">主管接收交接</button>'),'<div class="alert">已停 '+fmt(c.stop)+' 份未采购需求 · '+fmt(c.hold)+' 份物料或成品待复核 · 减少 '+c.trips+' 个计划车次</div>'+jobs+'<details><summary class="note">查看五阶段处置清单与成本</summary>'+assessment(c)+'</details>')
+}
+function dialog(title,body,label,fn,tip=''){
+ rev=d.rev;submit=fn
+ $('title').textContent=title;$('body').innerHTML=body;$('submit').textContent=label
+ $('tip').textContent=tip;$('error').textContent=''
+ if(!$('modal').open)$('modal').showModal()
+}
+$('close').onclick=()=>$('modal').close()
+$('form').onsubmit=async e=>{
+ e.preventDefault();$('submit').disabled=true
+ try{
+  if(rev!==d.rev)throw Error('当日数据有变，请关闭后重新核对')
+  const stay=await submit()
+  if(!stay)$('modal').close()
+ }catch(err){$('error').textContent=err.message}
+ finally{$('submit').disabled=false}
+}
+function cancelOrder(o){
+ const base=demo&&o.name==='永钢集团'&&o.dinner===2800?[800,700,500,600,200]:[o.dinner,0,0,0,0]
+ dialog(o.name+' · 晚餐退单','<div class="fields"><label>取消份数'+num('qty',o.dinner)+'</label><label>待核退单费用（元）'+num('fee',0)+'</label>'+d.stages.map((label,i)=>'<label>'+label+num('part'+i,base[i])+'</label>').join('')+'</div><div class="note">当前晚餐 '+fmt(o.dinner)+' 份。请按实际批次核实各阶段数量。'+(demo?'当前为演示分布。':'默认全部未采购，须按现场数据修正。')+'</div>','测算影响',async()=>{
+  const params={id:o.id,qty:value('qty'),parts:d.stages.map((_,i)=>value('part'+i)),fee:value('fee')}
+  const {proposal:c}=await api('preview',params)
+  if(rev!==d.rev)throw Error('订单有变化，请重新核对')
+  dialog('核对退餐影响 · '+o.name,'<div class="alert">晚餐 '+fmt(o.dinner)+' → '+fmt(o.dinner-c.qty)+' 份 · 全天 '+fmt(d.total)+' → '+fmt(d.total-c.qty)+' 份 · 减少 '+c.trips+' 车次</div>'+assessment(c),'确认退餐并重排',()=>act('cancel',params,'退餐已登记 · 排班、采购和运力已重算'),'仅更新本机计划，不发送外部指令')
+  return true
+ },'五个阶段合计须等于取消份数')
+}
+function newMeal(){
+ dialog('新增今日团餐','<div class="fields"><label>客户名称<input id="customer" required maxlength="36"></label><label>客户类型<select id="kind"><option>企业</option><option>学校</option></select></label><label>午餐份数'+num('lunch',0)+'</label><label>晚餐份数'+num('dinner',0)+'</label></div>','提交订餐',()=>act('add',{name:$('customer').value,kind:$('kind').value,lunch:value('lunch'),dinner:value('dinner')},'已接收订餐'),demo?'只写演示计划':'记录到本机今日团餐计划')
+}
+function settings(){
+ dialog('到岗与库存核对',table('岗位 单人日产能 到岗人数 可独立上岗',d.staff.map((r,i)=>[r.name,r.per?fmt(r.per)+' 份':'每餐一趟',num('count'+i,r.count),num('skill'+i,r.skilled)]))+
+ '<div class="note">独立上岗要求按 25% 向上取整，质检按 66%，司机全员。以下填写当日初始可用库存。</div><div class="fields">'+d.goods.map((g,i)=>'<label>'+g.food+'（kg）<input type="number" min="0" step="0.01" id="stock'+i+'" value="'+g.stock+'" required></label>').join('')+'</div>','保存并重算',()=>act('settings',{roster:d.staff.map((_,i)=>[value('count'+i),value('skill'+i)]),inventory:d.goods.map((_,i)=>value('stock'+i))}))
+}
+$('tools').onclick=async e=>{
+ const id=e.target.id
+ if(id==='add')return newMeal()
+ if(id==='settings')return settings()
+ if(id==='reset')return dialog('重置当日演示','<div class="pad">仅清空当日演示订单、调班及退餐记录。本机订餐不受影响。</div>','重置演示',()=>act('reset'))
+ if(id==='start')try{await act('start',{},'自动运营已启动')}catch(e){toast(e.message)}
+}
+$('main').onclick=e=>{
+ const id=e.target.id
+ if(id==='exportPlan'){
+  const csv=[['模式','日期','商品','单位','需求','退餐占用','调拨','计划采购'],...d.ledger.rows.map(r=>[demo?'演示':'本机',r.date,r.food,r.unit,r.need,r.reserved,r.transfer,r.buy])].map(r=>r.join(',')).join('\r\n')
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv'}))
+  a.download='备货总账-'+d.date+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+ }
+ if(['auditPurchase','auditStaff','settle'].includes(id)){
+  const settle=id==='settle',ref=d.reconcile?.find(r=>!r.closed)?.ref
+  return dialog(settle?'登记原单处理结果':'主管审核 · '+(id==='auditStaff'?'支援申请':d.approved.ref),'<div class="fields">'+(settle?'<label>核对结果<input required id="resolution" maxlength="120"></label>':'<label>审核人<input required id="actor" maxlength="32"></label><label>审核决定<select id="decision"><option>通过</option><option>驳回</option></select></label>')+'<label>主管凭证<input id="secret" type="password" autocomplete="off" required></label></div>','确认登记',()=>act(settle?'settle':'audit',{secret:$('secret').value,...(settle?{ref,note:$('resolution').value}:{actor:$('actor').value,decision:$('decision').value,type:id==='auditStaff'?'staff':'purchase'})}),'本机模式需配置主管凭证，批准调岗后仍须核实到岗。')
+ }
+ if(['support','approve'].includes(e.target.id))act(e.target.id).catch(err=>toast(err.message))
+}
+window.onhashchange=()=>location.reload()
+// 一键演示：在隔离的示例账本上自动走完「接单核算 → 人员补位 → 突发退餐 → 自动重排」。
+// 这里只调用与手动页面相同的 /daily 动作，不直接改数据库，也不会触碰本机订单。
+const tourSteps=Array.from(document.querySelectorAll('#tourSteps .ts'))
+let tourRun=0,tourPaused=false,tourActive=false,tourStarted=false
+function tourPaint(step,title,text,tone=''){
+ $('tourTitle').textContent=title;$('tourText').textContent=text;$('tour').dataset.tone=tone
+ tourSteps.forEach((el,i)=>{
+  el.classList.toggle('now',tone!=='done'&&i===step)
+  el.classList.toggle('done',tone==='done'||i<step)
+  el.querySelector('i').textContent=tone==='done'||i<step?'✓':String(i+1)
+ })
+ $('tourCount').textContent=tone==='done'?'完成 4 / 4':(step+1)+' / 4'
+}
+function tourPauseState(paused){
+ tourPaused=paused;$('tour').dataset.paused=String(paused)
+ $('tourPause').textContent=paused?'继续导览':'暂停导览'
+}
+function tourWait(ms,run){
+ return new Promise(resolve=>{
+  let remain=ms,last=performance.now()
+  function tick(){
+   if(run!==tourRun||!tourActive)return resolve(false)
+   const now=performance.now()
+   if(!tourPaused)remain-=now-last
+   last=now
+   if(remain<=0)return resolve(true)
+   setTimeout(tick,100)
+  }
+  tick()
+ })
+}
+async function tourCall(action,params={}){
+ const r=await api(action,params)
+ update(r)
+ return r
+}
+async function startTour(){
+ const run=++tourRun
+ tourActive=true;tourPauseState(false);$('tourReplay').disabled=true;$('tourPause').disabled=false
+ tourPaint(0,'正在准备隔离演示…','清空上一轮示例记录，载入今天的企业与学校订餐。本机订单与演示数据相互隔离。')
+ try{
+  await tourCall('reset')
+  if(run!==tourRun||!await tourWait(700,run))return
+  const started=await tourCall('start')
+  if(run!==tourRun)return
+  const total=started.total.toLocaleString('zh-CN'),trips=started.am+started.pm
+  tourPaint(0,'① 自动接单与核算完成',`${started.orders.length} 家客户共 ${total} 份餐已接入，另有 ${started.ledger.sources.length} 笔次日食材单已分批核算。系统自动算出 ${trips} 个车次、七个岗位需求与用料采购草稿，并开始运行中央厨房。`)
+  if(!await tourWait(9000,run))return
+  const before=started.add
+  const staffed=await tourCall('support')
+  if(staffed.draft)await tourCall('simulatePurchase')
+  if(run!==tourRun)return
+  tourPaint(1,'② 发现缺口，模拟主管批准调班',`主管台收到人员支援申请后，模拟增派 ${before} 名符合岗位要求的人员。到岗人数缺口已归零，模拟采购已获批，供应商已回传接单号。`)
+  if(!await tourWait(7000,run))return
+  const target=d.orders.find(o=>o.name==='永钢集团'&&o.dinner>=2800)||d.orders.find(o=>o.dinner>0&&o.kind==='企业')||d.orders.find(o=>o.dinner>0)
+  if(!target)throw Error('示例中未找到可退的晚餐订单')
+  const qty=Math.min(2800,target.dinner),parts=qty===2800?[800,700,500,600,200]:[qty,0,0,0,0]
+  tourPaint(2,'③ 突发退餐 · 正在测算影响',`${target.name}临时放假，取消 ${qty.toLocaleString('zh-CN')} 份晚餐。正在核对未采购、已采购、已切配、已烹饪、已装车五个阶段的数量与处置成本。`,'warn')
+  if(!await tourWait(2400,run))return
+  const params={id:target.id,qty,parts,fee:0}
+  const {proposal:c}=await api('preview',params)
+  if(run!==tourRun)return
+  tourPaint(2,'③ 退餐影响已测算 · 等待自动重排',`立即停止 ${c.stop.toLocaleString('zh-CN')} 份未采购投入；${c.hold.toLocaleString('zh-CN')} 份物料或成品转入分阶段复核；减少 ${c.trips} 个计划车次。即将写入隔离演示并重排。`,'warn')
+  if(!await tourWait(3400,run))return
+  const changed=await tourCall('cancel',params)
+  if(run!==tourRun)return
+  const done=changed.cases.find(x=>x.caseId===c.caseId)||c
+  tourPaint(3,'✓ 自动重排完成',`全天 ${total} → ${changed.total.toLocaleString('zh-CN')} 份，晚餐 ${changed.pm} 个车次。${qty.toLocaleString('zh-CN')} 份退餐已进入五阶段复核交接，原模拟采购单已撤回，新采购草稿、岗位任务和 3D 中央厨房已同步。`,'done')
+  tourActive=false;$('tourReplay').disabled=false;$('tourPause').disabled=true;$('tourPause').textContent='演示完成'
+  toast('一键演示完成 · 结果保留在隔离演示中，可继续手动操作或重播')
+  return done
+ }catch(err){
+  if(run!==tourRun)return
+  tourActive=false;$('tourReplay').disabled=false;$('tourPause').disabled=false
+  tourPaint(0,'演示中断',err.message+'。可点击「重播」重新开始。','warn')
+ }finally{
+  if(run===tourRun){$('tourReplay').disabled=false;if(!tourActive)$('tourPause').disabled=true}
+ }
+}
+if(tour){
+ document.body.classList.add('tourMode');document.title='食忆 · 一键演示自动运营'
+ $('tour').hidden=false
+ $('tourPause').onclick=()=>{if(tourActive)tourPauseState(!tourPaused)}
+ $('tourReplay').onclick=()=>startTour()
+}
+const stream=new EventSource('/events')
+async function refresh(){
+ try{
+  update(await api('get'))
+  $('net').textContent='● 实时连接'
+  if(!opened&&location.hash==='#new'){opened=true;newMeal()}
+  if(tour&&!tourStarted){tourStarted=true;startTour()}
+ }catch(err){$('net').textContent='读取失败';toast(err.message)}
+}
+stream.onmessage=refresh
+stream.onerror=()=>$('net').textContent='正在重连…'
+refresh()
+setInterval(refresh,60000)
+</script></html>

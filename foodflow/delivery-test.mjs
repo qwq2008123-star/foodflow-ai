@@ -1,0 +1,37 @@
+import {chromium} from 'playwright-core'
+import {pathToFileURL} from 'node:url'
+import assert from 'node:assert/strict'
+const b=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+try{
+ const p=await b.newPage({viewport:{width:1480,height:900}})
+ p.setDefaultTimeout(7500)
+ const errors=[]
+ p.on('pageerror',e=>{errors.push(e.message);console.log(e.stack)})
+ p.on('request',r=>{if(r.method()==='POST')errors.push(r.url())})
+ await p.goto((process.argv[2]||pathToFileURL('食忆智配.html').href)+'#delivery')
+ await p.waitForSelector('#delivery[open]')
+ console.log(await p.innerText('#delivery'))
+ await p.screenshot({path:'/tmp/eta.png'})
+ const check=async val=>assert.equal(await p.innerText('#deliveryStats .good b'),val)
+ await check('12:35')
+ const set=v=>p.locator('#repairWait').evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('input'))},v)
+ await set(0);await check('12:25')
+ await set(360);await check('14:10')
+ await p.click('#exitDelivery')
+ await p.locator('#range').evaluate(el=>{el.value=348;el.dispatchEvent(new Event('input'))})
+ await p.click('#deliveryLink')
+ assert.match(await p.innerText('#deliveryOrders'),/已送达/)
+ assert.match(await p.innerText('#deliveryOrders'),/装车中/)
+ await p.click('#exitDelivery')
+ await p.locator('#range').evaluate(el=>{el.value=370;el.dispatchEvent(new Event('input'))})
+ await p.click('#deliveryLink')
+ assert.equal((await p.innerText('#deliveryOrders')).match(/已送达/g).length,3)
+ await p.click('#exitDelivery')
+ await p.locator('#range').evaluate(el=>{el.value=31;el.dispatchEvent(new Event('input'))})
+ await p.click('#repair');await p.click('#deliveryLink')
+ assert.ok(await p.isHidden('#waitBox'))
+ await p.click('#exitDelivery')
+ await p.click('#repair');await p.click('#deliveryLink')
+ await p.setViewportSize({width:390,height:844});await p.screenshot({path:'/tmp/eta-small.png'})
+ assert.deepEqual(errors,[])
+}finally{await b.close()}

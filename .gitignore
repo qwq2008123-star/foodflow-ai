@@ -1,0 +1,8 @@
+node_modules/
+.local/
+
+.netlify/
+public-build/
+foodflow/食忆智配.html
+.env*
+.DS_Store

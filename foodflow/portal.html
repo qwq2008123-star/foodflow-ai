@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>食忆 FoodFlow AI · 永润智配</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#07080a;--gold:#edcf98;--line:#e8d3a72b;--pad:5vw;--night:url(/previews/night.png)}
+body{margin:0;background:var(--ink);color:#faf8f4;font:15px/1.6 "PingFang SC","Microsoft Yahei",sans-serif}
+main{position:relative;height:100svh;min-height:460px;isolation:isolate;overflow:hidden}
+.park{position:absolute;width:max(100vw,177.7svh,820px);aspect-ratio:1671/941;right:0;top:52%;transform:translateY(-50%);background:var(--night) center/cover;z-index:-2}
+main:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#060709 1%,#060709e8 17%,#060709bd 34%,#06070988 39%,transparent 55%),linear-gradient(#02040a80,transparent 29%,transparent 74%,#03040680);z-index:-1}
+header,nav,.brand,.health,.tools,#journeyTop,small{display:flex;align-items:center}
+header{position:relative;z-index:2;padding:0 var(--pad);height:clamp(74px,10.4svh,100px);background:#060709c9;backdrop-filter:blur(18px);border-bottom:1px solid var(--line);white-space:nowrap;justify-content:space-between}
+.brand{gap:12px;font-size:24px;font-weight:600;letter-spacing:.08em}
+.brand svg{width:40px;fill:var(--gold)}
+.brand span{font:500 12px Arial;letter-spacing:.2em;color:#e9d7b6;border-left:1px solid #ffffff42;padding:3px 0 3px 16px}
+nav{gap:clamp(22px,3vw,64px);font-size:clamp(14px,1.09vw,19px);letter-spacing:.04em}
+.tools{gap:20px}
+.health{gap:8px;color:#ccc8bf;font-size:13px}
+.health:before{content:'';background:#999;width:6px;height:6px;border-radius:50%}
+.online:before{background:#9cdab3;box-shadow:0 0 10px #8edeb288}
+button,a,summary{cursor:pointer;text-decoration:none;background:none;border:0;color:inherit;font:inherit;padding:0;transition:color .25s,background .25s,box-shadow .25s}
+a:hover,summary:hover,details[open] summary,small,button:hover{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+article{position:absolute;top:51.5%;transform:translateY(-50%);left:6.4vw}
+small{letter-spacing:.24em;font-size:clamp(13px,1.04vw,19px);gap:1em}
+small:before{content:'';width:3.5em;height:1px;background:linear-gradient(90deg,#d39e4b,var(--gold))}
+small i{height:4px;width:4px;background:currentColor;transform:rotate(45deg)}
+h1{font-size:clamp(46px,min(5.25vw,10svh),132px);line-height:1.22;letter-spacing:.06em;font-weight:600;margin:.36em 0 .4em -.035em}
+h1 span{display:block;background:linear-gradient(108deg,#dbb474,#fff0cf 38%,#e9c080 78%,#f9deb2);color:transparent;background-clip:text}
+p{color:#d0ccc4;font-size:clamp(14px,1.16vw,22px);letter-spacing:.07em;margin:0}
+#journeyTop{color:#18140d;background:linear-gradient(115deg,#f9e5bd,#ddb477);padding:10px 21px;gap:10px;border-radius:5px;font-weight:600}
+#journeyTop:before{content:'';border-left:9px solid;border-block:6px solid transparent}
+#journeyTop:hover{box-shadow:0 0 24px #edbd733d;background:#ffe5b4}
+summary{list-style:none}summary::-webkit-details-marker{display:none}
+summary:after{content:'';display:inline-block;width:6px;height:6px;margin:0 0 4px 10px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg)}
+details[open] summary:after{transform:rotate(225deg);margin-bottom:0}
+.menu{position:absolute;top:calc(100% + 9px);right:var(--pad);display:grid;grid-template-columns:repeat(3,1fr);background:#0c0e10fa;border:1px solid var(--line);box-shadow:0 16px 48px #0007;border-radius:9px;max-height:70svh;overflow:auto;padding:22px 10px}
+.menu section{display:grid;padding:0 18px}
+.menu section+section{border-left:1px solid var(--line)}
+.menu b{color:var(--gold);letter-spacing:.12em;font-size:13px;padding:0 10px 10px}
+.menu a{padding:8px 10px;font-size:14px}.menu a:hover{background:#ffffff09}
+.park svg,.lights,.clouds,.glass{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.clouds{background:var(--night) center/cover;mask-image:radial-gradient(ellipse 38% 18% at 61% 4%,black 22%,transparent);animation:wind 26s ease-in-out infinite alternate}
+.glass{clip-path:polygon(50.6% 32.3%,81.6% 35%,81.6% 39.6%,50.6% 42%);background:linear-gradient(112deg,transparent 36%,#fff2c13b 47%,transparent 52%);background-size:300% 100%;animation:reflect 14s linear infinite}
+.lights{background:radial-gradient(ellipse 16% 9% at 66% 37%,#ffab3955,transparent),radial-gradient(ellipse 12% 10% at 77% 51%,#ffcf6955,transparent);mix-blend-mode:screen;animation:breathe 6s infinite alternate}
+@keyframes wind{to{background-position:5vw 0}}
+@keyframes reflect{from{background-position:90% 0}to{background-position:12% 0}}
+@keyframes breathe{from{opacity:.1}to{opacity:1}}
+@keyframes drive{to{stroke-dashoffset:-1100}}
+.park path{stroke-dasharray:90 1010;animation:drive 8s linear infinite;filter:drop-shadow(0 0 6px orange)}
+#pause{width:32px;height:32px;border:1px solid #ffffff38;border-radius:50%;font:12px Arial}
+.rest .park *{animation-play-state:paused}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes appear{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+ article>*{animation:appear .75s both}h1{animation-delay:.1s}p{animation-delay:.22s}
+}
+@media(max-width:1100px){.brand span{display:none}nav{gap:2.4vw}.tools{gap:12px}}
+@media(max-width:900px){.health{display:none}#journeyTop{padding:9px 12px}}
+@media(max-width:740px),(max-aspect-ratio:6/5){
+ header{height:112px;align-content:center;flex-wrap:wrap;gap:11px}
+ nav{order:3;width:100%;justify-content:space-between;gap:0;font-size:clamp(11px,3.1vw,15px)}
+ .brand{font-size:19px;gap:9px}.brand svg{width:30px}.brand span,.health{display:flex;font-size:11px}
+ .brand span{padding-left:10px}.tools{gap:10px}#journeyTop{padding:7px 10px;gap:6px}summary:after{margin-left:5px}
+ .menu{width:90vw;grid-template-columns:1fr;padding:12px 0;max-height:calc(100svh - 140px)}
+ .menu section{grid-template-columns:1fr 1fr;padding:6px 10px}.menu section+section{border:0}.menu b{grid-column:1/-1;padding-bottom:4px}
+ .park{mask-image:linear-gradient(transparent,black 15%);width:max(149vw,110svh);top:auto;bottom:0;right:-24%;transform:none}
+ main:before{background:linear-gradient(#07080a 26%,#07080ae0 39%,transparent 67%)}
+ article{top:clamp(138px,20svh,235px);transform:none}
+ h1{font-size:clamp(34px,min(9.5vw,6svh),66px)}p{font-size:clamp(12px,3.3vw,16px)}small{font-size:12px}
+}
+@media(max-width:370px){.health{display:none}.brand span{display:block}#journeyTop:before{display:none}}
+</style>
+<main>
+<div class="park" aria-hidden="true"><div class="clouds"></div><div class="glass"></div><div class="lights"></div>
+<svg viewBox="0 0 1671 941"><path d="M820 949 C900 743 974 737 1184 662 S1297 570 1110 539" fill="none" stroke="#fff2ca" stroke-width="3"/></svg></div>
+<header>
+<div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="2,10 20,1 38,10 31,13.5 20,8 9,13.5"/><polygon points="2,14 18,22 18,39 12,36 12,26 8,24 8,34 2,31"/><polygon points="22,22 38,14 38,21 28,26 28,30 38,25 38,31 22,39"/><polygon points="12,15 20,11 28,15 20,19"/></svg>食忆 <span>FOODFLOW AI</span></div>
+<nav aria-label="首页导航">
+<a id="open3D" href="/command">三维指挥中心</a>
+<a id="openWorkbench" href="/workbench">AI 计调工作台</a>
+<details><summary>更多功能</summary>
+<div class="menu">
+<section><b>订单与计划</b>
+<a href="/desk">智能接单</a>
+<a href="/customer">客户下单</a>
+<a href="/command?workbench=purchase">库存核算</a>
+<a href="/command?workbench=schedule">生产排程</a>
+<a href="/command?workbench=delivery">冷链配送</a>
+<a href="/command?workbench=recall">退单调拨</a></section>
+<section><b>园区与运营</b>
+<a href="/command#line">中央厨房</a>
+<a href="/command#dock">二号仓</a>
+<a href="/operations#local">自动运营</a>
+<a href="/operations#new">录入今日订餐</a>
+<a href="/command?workbench=shift">班组交接</a>
+<a href="/command#delivery">交付时间推演</a></section>
+<section><b>演示与演练</b>
+<a href="/command#intake">识单改单</a>
+<a href="/workbench?demo=1">学校临时退单</a>
+<a href="/command#fault">故障演练</a>
+<a href="/command?drill=1#fault">故障自动演示</a>
+<a href="/demo">团餐自动运营</a>
+<a href="/operations">演示运营中心</a></section>
+</div></details>
+<a id="journeyTop" href="/command?journey=1">全流程演示</a>
+</nav>
+<div class="tools">
+<div id="serviceStatus" class="health">永润智配</div><button id="pause" aria-label="暂停光影">Ⅱ</button></div>
+</header>
+<article><small>永润智配<i></i>智能运营平台</small>
+<h1>中央厨房<span>智能调度中心</span></h1>
+<p>统一管理接单、备料、生产排程与冷链配送。</p></article>
+</main>
+<script>
+const menu=document.querySelector('details'),pause=document.querySelector('#pause')
+document.addEventListener('click',e=>{if(!menu.contains(e.target)||e.target.closest('a'))menu.open=false})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}})
+function motion(rest){
+ document.body.classList.toggle('rest',rest)
+ pause.textContent=rest?'▷':'Ⅱ'
+ pause.setAttribute('aria-label',rest?'播放光影':'暂停光影')
+}
+motion(matchMedia('(prefers-reduced-motion:reduce)').matches)
+pause.onclick=()=>motion(!document.body.classList.contains('rest'))
+if(location.protocol!=='file:')fetch('/health',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+ if(d.ok){const status=document.querySelector('.health');status.classList.add('online');status.textContent='系统在线'}
+}).catch(()=>{})
+</script></html>

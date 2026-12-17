@@ -1,0 +1,334 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>食忆 · 企业接单台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 40% 0,#132940,transparent 66%),#071320;color:#ebf5ff;font:14px/1.6 -apple-system,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums;--edge:#24384e;--a:#5de4cc;--m:#95abc2;color-scheme:dark}
+header,.row,nav,.brand,.head,.tools{display:flex;align-items:center;gap:12px}header,.row,.head{justify-content:space-between}header{background:#0c1b2c;border-bottom:1px solid var(--edge);padding:15px 3vw}.brand{font-size:19px;font-weight:600}.logo{width:32px;height:32px;color:var(--a)}.brand span{padding-left:16px;border-left:1px solid #37516b;font-size:16px;font-weight:500}a,button,input,textarea,select{font:inherit;color:inherit;text-decoration:none;border:1px solid #354b62;background:#12283d;padding:9px 14px;border-radius:9px}button,a,summary{cursor:pointer}a:hover,button:hover{border-color:var(--a)}.primary{background:var(--a);color:#062826;border-color:transparent;font-weight:650}.primary:hover{background:#86f5df}button:disabled{opacity:.45;cursor:wait}small,.muted,label{color:var(--m);font-size:13px}strong,.ok{color:var(--a)}.amber{color:#ffbe70}#net{font-size:13px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:7px;box-shadow:0 0 10px currentColor}
+main{max-width:1640px;margin:auto;padding:24px 3vw}h1,h2,h3,p{margin:0}h1{font-size:25px}h2{font-size:17px}h3{font-size:15px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:18px 0}.metric,section,.panel{background:#0f1f31;border:1px solid var(--edge);border-radius:15px;overflow:hidden}.metric{padding:15px 21px;display:flex;align-items:center;gap:14px;background:linear-gradient(125deg,#132941,#0e1d2e)}.metric b{font-size:28px;line-height:1.2;margin-left:auto}.symbol{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#183c45;color:var(--a)}svg{vertical-align:middle}
+.grid{display:grid;grid-template-columns:minmax(230px,23fr) minmax(390px,46fr) minmax(300px,31fr);gap:16px;align-items:start}
+.head{padding:17px 20px;border-bottom:1px solid var(--edge)}.pad{padding:18px 20px}.filters{display:flex;gap:6px;flex-wrap:wrap;padding:12px 13px}.filters button{padding:5px 10px;border-color:transparent;background:none;font-size:13px;color:var(--m)}.filters .on{background:#164344;color:var(--a)}
+#queue{max-height:64vh;overflow:auto;padding:0 10px 10px}.item{width:100%;text-align:left;display:block;background:none;border:1px solid transparent;padding:14px 12px;border-radius:10px;margin-bottom:5px}.item.active{background:#143442;border-color:#247370}.item p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#aec0d3;margin:5px 0}.item b{overflow-wrap:anywhere}.pill{font-size:12px;display:inline-block;padding:3px 8px;border-radius:6px;background:#1a344b;white-space:nowrap}.pill.ok{background:#143e3f}.pill.amber{background:#3c3026}
+.flow{display:flex;justify-content:space-between;padding:20px 15px;position:relative;gap:2px;border-bottom:1px solid var(--edge)}.step{text-align:center;flex:1;position:relative;color:#849ab2;font-size:12px}.step:before{content:'';position:absolute;height:2px;background:#2b4054;width:100%;left:-50%;top:14px}.step:first-child:before{display:none}.step b{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#233a50;color:#b8c9d8;margin:0 auto 7px;position:relative;z-index:1}.step.done:before,.step.done b{background:#286360}.step.done b{color:#82f6d9}.step.now b{background:var(--a);color:#103236;box-shadow:0 0 0 5px #61e9d217}.step.now,.step.done{color:var(--a)}
+.chat{padding:18px;max-height:46vh;overflow:auto;min-height:265px;background:#0c1b2c}.msg{margin:0 0 15px;display:flex;flex-direction:column;align-items:flex-start}.msg:last-child{margin-bottom:0}.msg.me{align-items:flex-end}.bubble{padding:10px 14px;max-width:90%;background:#1b324b;border-radius:3px 13px 13px 13px;margin-top:4px;overflow-wrap:anywhere;white-space:pre-wrap}.me .bubble{background:#114142;color:#d1fff5;border-radius:13px 3px 13px 13px}.msg small{font-size:12px}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:right;padding:11px 3px;border-bottom:1px solid var(--edge)}td:first-child,th:first-child{text-align:left}th{color:var(--m);font-weight:500}td small{display:block;font-size:11px}.supply{padding:13px;border:1px solid #254559;background:#112940;border-radius:10px;margin-top:15px}.supply p{margin-top:6px}.hint{padding:14px 18px;border-top:1px solid var(--edge);font-size:13px;color:var(--m)}.empty{padding:44px 20px;text-align:center;color:var(--m)}.empty h2{margin:12px auto;color:#e4effc}.empty button{margin-top:18px}
+#client{max-width:600px;padding:20px 16px;margin:auto}.fields{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:16px}input,select,textarea{display:block;width:100%;min-width:0;background:#091827;margin-top:5px}textarea{resize:vertical}#client .tools{margin-top:12px;flex-wrap:wrap}#client .primary{flex:1}#client .chat{min-height:0}#client .head{flex-wrap:wrap}.note{margin:12px 0 0;color:var(--m);font-size:12px}#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#42352a;padding:12px 20px;border-radius:12px;z-index:6}#toast:empty{display:none}dialog{background:#0e2034;border:1px solid #3b5c73;border-radius:16px;padding:0;width:min(530px,96vw);max-height:94dvh}dialog::backdrop{background:#030d1ab0}iframe{width:100%;height:76dvh;border:0;display:block}
+@media(max-width:1050px){.grid{grid-template-columns:1fr 2fr}.grid section:last-child{grid-column:2}.metric{padding:12px}.metrics{gap:8px}.symbol{display:none}}
+@media(max-width:760px){header,nav,.row{flex-wrap:wrap}header{gap:8px;padding:12px}nav{gap:6px}nav a,nav button{padding:6px 9px;font-size:13px}.metrics{grid-template-columns:1fr 1fr}.grid{display:flex;flex-direction:column}.grid section{width:100%}#queue{max-height:210px}.fields{grid-template-columns:1fr 1fr}.fields label:first-child{grid-column:span 2}.metric b{font-size:22px}.pad,.head{padding:14px}.step{font-size:11px}.flow{padding:16px 6px}main{padding:16px 12px}}
+#jobs{border-top:1px solid var(--edge)}#jobs:empty{display:none}.job{padding:11px 15px;border-bottom:1px solid var(--edge);overflow-wrap:anywhere}.job button{font-size:12px;padding:4px 9px}.job p{font-size:13px;color:#bed3e7;margin-top:5px}.job .row{gap:5px}.job b{font-size:14px}.auto{display:flex;gap:9px;align-items:center;color:var(--a);margin:14px 0}.auto input{width:16px;height:16px;margin:0;accent-color:var(--a)}#board{width:min(640px,95vw)}#board select{margin:0;width:auto}#boardList{max-height:68vh;overflow:auto}#boardList small{display:block;margin:5px 0}.job .pill{padding:2px 5px}#queue{max-height:30vh}.job:last-child{border-bottom:0}
+.traceBox{border-top:1px solid var(--edge)}.traceBox p{margin:6px 0}.traceBox button{margin-top:10px;width:100%}#trail{width:min(650px,95vw)}#trailBody{max-height:70vh;overflow:auto;overflow-wrap:anywhere}.event{border-left:2px solid #28706b;padding:8px 14px;margin-left:6px}.event:first-of-type{margin-top:16px}#lookup{padding:6px 10px;font-size:13px;background:#0b1928;margin:10px auto 0;width:92%}
+
+#batch{width:auto;margin:0}
+main>.row>.row{justify-content:flex-end;gap:8px}#run{background:#142c42;color:#cfebff;border-color:#34526a}
+#streams .sweep{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:22px;color:#99c0d7}
+#streams .sweep b{color:var(--a)}
+#streams .sweep span{padding:7px 12px;background:#14354a;border-radius:6px}
+.stages .pass{position:relative}
+.stages .pass+i{background:#277772}
+#pipeline{margin-bottom:17px;--rail:#28445b}
+#pipeline .head{padding:12px 18px;flex-wrap:wrap;gap:10px}
+#pipeline .head .row{flex-wrap:wrap;gap:10px}
+#pipeline select{width:auto;margin:0;font-size:13px;padding:6px 10px}
+#pipeline button{font-size:13px}
+#pipeline small{font-size:12px}
+#pipeline .watch{color:var(--a);display:flex;align-items:center;gap:7px}
+#pipeline .watch:before{content:'';display:inline-block;border-radius:50%;width:7px;height:7px;background:currentColor;box-shadow:0 0 9px currentColor}
+#sources{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:9px 18px;font-size:13px;color:#bcd3e8;background:#10283d}
+#sources strong{font-weight:500;color:var(--a)}
+#scanIssues{color:#ffbd69}
+#band{margin-left:auto}
+#streams{max-height:288px;overflow:auto;scrollbar-width:thin}
+#streams .lane{width:100%;display:grid;grid-template-columns:minmax(172px,1.4fr) minmax(155px,1.5fr) 3fr minmax(126px,1fr);gap:18px;align-items:center;border:0;border-radius:0;border-left:3px solid transparent;border-bottom:1px solid var(--edge);padding:10px 16px;background:transparent;text-align:left;color:#eaf3fd}
+#streams .lane:hover,#streams .chosen{background:#123349;border-left-color:var(--a)}
+.lane small,.lane b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lane .activeJob{color:var(--a)}.lane>span{min-width:0}
+.stages{display:flex;align-items:center;gap:5px;color:#7892a9;white-space:nowrap;font-size:12px}
+.stages i{flex:1;background:var(--rail);height:1px}
+.stages .pass{color:#64dfcf}
+.stages .doing{background:#174845;color:#7cffe6;border-radius:6px;padding:3px 7px}
+.stages .wait{background:#46382c;color:#ffc585;border-radius:6px;padding:3px 7px}
+#staffing{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));background:#0c1b2d}
+#staffing>div{padding:9px 18px;border-right:1px solid var(--edge)}
+#staffing span{float:right;color:var(--a);font-size:12px}
+#staffing small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#streams .idle{padding:20px;text-align:center;color:var(--m)}
+main>.row,main>.row>.row{flex-wrap:wrap}
+@media(max-width:990px){#streams .lane{grid-template-columns:1.3fr 1fr 1fr;gap:6px 15px}.stages{grid-column:1/-1;grid-row:2}#band{margin:0}}
+@media(max-width:600px){#sources{gap:4px 12px}#streams .lane{grid-template-columns:1fr 1fr;padding:10px}.lane .goodsBrief{display:none}#streams{max-height:358px}#pipeline .head{padding:10px}.stages{gap:2px;font-size:11px}#staffing>div{padding:8px 12px}#staffing{grid-template-columns:1fr 1fr}}
+</style>
+<header><div class="brand"><svg class="logo" viewBox="0 0 36 38" stroke="currentColor" fill="none" stroke-width="2"><path d="M18 2 34 10V28L18 36 2 28V10Z M2 10 18 18 34 10M18 18V36"/><path fill="currentColor" d="M18 2 34 10 18 18 2 10Z"/></svg>食忆 <span id="pageTitle">企业接单台</span></div><nav id="nav"><span id="net">连接中</span></nav></header>
+<div id="root"></div><div id="toast" role="alert"></div>
+<dialog id="trail"><div class="head"><b>订单追溯 · 本机记录</b><button onclick="this.closest('dialog').close()">关闭</button></div><div id="trailBody"></div></dialog><dialog id="board"><div class="head"><h2>班组任务</h2><select id="role" aria-label="筛选班组"><option value="">全部岗位</option><option>采购员</option><option>仓库管理员</option><option>净菜班组</option><option>分拣组</option><option>配送调度</option><option>计调员</option></select><button id="dismiss">关闭</button></div><div id="boardList"></div></dialog>
+<dialog id="preview"><div class="head"><b>客户视角</b><button id="close">关闭</button></div><iframe title="客户下单"></iframe></dialog>
+<script type="module">
+const $=id=>document.getElementById(id),client=location.pathname==='/customer'
+const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const clock=t=>new Date(t).toTimeString().slice(0,8)
+const id=o=>'FF-'+o.id.slice(0,6).toUpperCase()
+const icons=['M4 4h16v16H4z M4 13h5l1 2h4l1-2h5','M4 4h16v13H9l-5 4z M8 9h8 M8 12h4','M12 3a9 9 0 1 0 .01 0M12 7v5l4 2','M4 12l5 5L20 6']
+const icon=i=>'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[i]+'"/></svg>'
+let openTrace=!client&&!!location.hash
+let orders=[],selected=location.hash.slice(1),filter='全部',mine=location.hash.slice(1),latest='',ticket=0,toastTimer
+function toast(t){$('toast').textContent=t;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',5000)}
+async function api(action,data={}){
+ const r=await fetch('/inbox',{method:'POST',headers:{'Content-Type':'application/json','X-Food':'1'},body:JSON.stringify({action,...data})})
+ const json=await r.json()
+ if(!r.ok||json.error)throw Error(json.error||'请求失败')
+ return json
+}
+const status=o=>o.signed?'已签收':o.arrived?'待签收':o.held?'需人工处理':o.step===2?'待补充':o.step===4?'待客户确认':o.status
+const badge=o=>'<span class="pill '+(o.step===5&&!o.held?'ok':[2,4,5].includes(o.step)?'amber':'')+'">'+esc(status(o))+'</span>'
+const chat=o=>'<div class="chat">'+o.log.map(e=>'<div class="msg '+((e.role==='客户')===client?'me':'')+'"><small>'+esc(e.role==='客户'?o.name:e.role==='AI'?'AI 接单助手':'系统')+'　'+clock(e.at)+'</small><div class="bubble">'+esc(e.message)+'</div></div>').join('')+'</div>'
+function goods(o){
+ const rows=o.checked||o.rows
+ if(!rows.length)return '<div class="empty">等待识别商品明细</div>'
+ return '<table><thead><tr><th>商品</th><th>需求</th>'+(client?'':'<th>可用</th><th>缺口</th>')+'</tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(r.food)+'<small>'+esc(r.code)+'</small></td><td>'+(r.qty==null?r.bags+' 袋':r.qty+' '+r.unit)+'</td>'+(client?'':'<td>'+(r.available??'—')+'</td><td class="'+(r.shortage?'amber':'ok')+'">'+(r.shortage??'—')+'</td>')+'</tr>').join('')+'</tbody></table>'
+}
+function preview(key=''){
+ $('preview').querySelector('iframe').src='/customer#'+key
+ $('preview').showModal()
+}
+$('close').onclick=()=>$('preview').close()
+$('preview').onclose=()=>$('preview').querySelector('iframe').src='about:blank'
+const hm=m=>(m<0?'今天 ':m>=1440?'后天 ':'')+String(Math.floor(((m%1440)+1440)%1440/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')
+const stamp=t=>new Date(t).toLocaleString('zh-CN',{hour12:false})
+function exportPlan(o){
+ const p=o.plan
+ const lines=[['订单','批次','单据','来源','商品编码','商品','数量','单位','模拟单价','加工方式','计划送达']]
+ for(const r of p.rows){
+  for(const [qty,ref,source,price] of [[r.local,'备货','主仓',''],[r.transfer,p.transfer,'二号仓',''],[r.buy,p.purchase,r.vendor,r.price]]){
+   if(qty)lines.push([id(o),p.lot,ref,source,r.code,r.food,qty,r.unit,price,r.process,hm(p.eta)])
+  }
+ }
+ const csv=lines.map(row=>row.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n')
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}))
+ a.download=id(o)+'-模拟备货调拨采购.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200)
+}
+function historyView(o){
+ const p=o.plan
+ if(!p)return ''
+ const docs=[p.transfer,p.purchase,p.lot].filter(Boolean).join('　')
+ const source=p.rows.map(r=>'<tr><td>'+esc(r.food)+'<small>'+esc(r.process)+' · '+r.unit+'</small></td><td>'+r.local+'</td><td>'+r.transfer+'</td><td>'+r.buy+'</td></tr>').join('')
+ const entries=[...o.log,...o.history].sort((a,b)=>a.at-b.at).map(e=>'<div class="event"><small>'+stamp(e.at)+'</small><p>'+esc(e.message)+'</p></div>').join('')
+ return '<div class="pad traceBox"><div class="row"><h2>履约计划</h2><span class="pill '+(p.wait?'amber':'ok')+'">预计 '+hm(p.eta)+(p.wait?' · 延后 '+p.wait+' 分钟':'')+'</span></div><p class="muted">'+(p.kg?'净菜线 · '+p.kg+' kg · '+(p.rate??6)+' kg/分 · '+hm(p.start)+' – '+hm(p.start+p.minutes):'原料直配 · 跳过加工')+'　'+esc(p.vehicle)+'</p><table><thead><tr><th>来源分配</th><th>主仓</th><th>二号仓</th><th>采购</th></tr></thead>'+source+'</table><p class="note">'+docs+'</p><p class="note">'+(p.supply?o.received?'补货已验收':'待采购员核实并验收补货':'库存已覆盖')+' · 模拟库存及排程</p>'+p.rows.filter(r=>r.buy&&r.vendor).map(r=>'<p class="note">'+esc(r.vendor)+' · '+esc(r.food)+' '+r.buy+r.unit+' × ¥'+r.price+'</p>').join('')+'<div class="row"><button id="historyBtn">全程追溯 ↗</button><button id="exportPlan">导出分配单</button></div></div><template id="eventsTpl"><div class="pad"><h2>'+esc(o.name)+' · '+id(o)+'</h2><p>'+docs+'</p><p>计划 '+hm(p.begin)+' 备料 · '+hm(p.eta-p.drive)+' 发车 · '+hm(p.eta)+' 到达</p><p>'+esc(p.vehicle)+' · '+(o.signed?'已签收':o.arrived?'等待客户签收':'尚未登记送达')+'</p>'+entries+'</div></template>'
+}
+function taskRow(o,t,full=false){
+ const before=o.plan&&o.jobs.slice(0,o.jobs.indexOf(t)).some(j=>j.status<2)
+ const label=t.status?(t.who==='采购员'?'验收入库':t.who==='配送调度'?'登记送达':'完成'):'接收'
+ return '<div class="job"><div class="row"><b>'+esc(t.who)+'</b><span class="pill '+(t.status?'ok':'amber')+'">'+['待接收','处理中','已完成'][t.status]+'</span>'+(o.wave?'<small>自动演练</small>':before?'<small>等待上游</small>':t.status<2?'<button data-job="'+esc(t.job)+'" data-order="'+o.id+'" data-status="'+t.status+'">'+label+'</button>':'')+'</div>'+(full?'<small>'+esc(o.name)+' · '+id(o)+' · '+esc(o.area)+' '+esc(o.due)+'</small>':'')+'<p>'+esc(t.detail)+'</p></div>'
+}
+function board(){
+ const rows=orders.filter(o=>!o.demo).flatMap(o=>(o.jobs||[]).filter(t=>!$('role').value||t.who===$('role').value).map(t=>({o,t})))
+ $('boardList').innerHTML='<div class="hint">最近 120 笔订单 · 不含演示任务</div>'+(rows.sort((a,b)=>a.t.status-b.t.status).map(({o,t})=>taskRow(o,t,true)).join('')||'<div class="empty">暂无任务</div>')
+}
+
+let waveId='',pendingBatch=null
+async function monitor(){
+ try{
+  const state=await api('monitor')
+  $('fileState').textContent=state.enabled?'文件巡检 · 每 3 秒　'+clock(state.at)+' 已检查 · 本次启动接收 '+state.total+' 单':'本机文件巡检未开启'
+  $('fileState').title='foodflow/.local/待接订单 · 每个 JSON 文件一笔明日订单'
+  $('scanIssues').textContent=state.issues.join('　')
+ }catch{$('fileState').textContent='文件巡检连接中断'}
+}
+function pipeline(){
+ const scope=$('scope').value
+ const latestWave=orders.filter(o=>o.wave).sort((a,b)=>b.created-a.created)[0]?.wave
+ const group=orders.filter(o=>scope==='wave'?o.wave===(waveId||latestWave)&&!!o.wave:scope==='real'?!o.demo:true)
+ const rows=group.sort((a,b)=>b.created-a.created||a.index-b.index)
+ const jobs=rows.flatMap(o=>(o.jobs||[]).map(t=>({o,t})))
+ const inProgress=jobs.filter(x=>x.t.status===1)
+ $('summary').textContent=rows.length+' 单 · 已派 '+jobs.length+' 项 · 执行中 '+inProgress.length+' 项 · 完成 '+jobs.filter(x=>x.t.status===2).length+' 项'
+ $('band').textContent=scope==='wave'?'模拟渠道 · 共用演示库存 · 班组自动演练':'按接收时间排列 · 点击查看订单'
+ $('streams').innerHTML=rows.map(o=>{
+  const tasks=o.jobs||[],next=tasks.find(t=>t.status<2)
+  const finished=tasks.length&&!next
+  const blocked=next&&next.status===0&&o.wave&&inProgress.some(x=>x.o.wave&&x.t.who===next.who)
+  const stage=o.held?'计调复核':finished?status(o):next?next.who+' · '+(next.status?'处理中':blocked?'排队':'待接收'):status(o)
+  const detail=next?tasks.filter(t=>t.status===2).length+'/'+tasks.length+' 完成':finished?'全部任务完成':o.step===2?'等待补充信息':o.area+' · 明天 '+o.due
+  const source=(o.demo?'演示 · ':'')+(o.source||'客户网页')
+  const labels=['收单',o.externalId?'匹配':'识别',o.step>2&&!o.log.some(e=>e.step===2)?'免追问':'追问','核库存','确认',o.held?'复核':'派工']
+  const steps=labels.map((label,i)=>'<span class="'+(o.step>i||i===5&&tasks.length&&!o.held?'pass':i===o.step?([2,4,5].includes(i)?'wait':'doing'):'')+'">'+label+'</span>').join('<i></i>')
+  return '<button class="lane '+(selected===o.id?'chosen':'')+'" data-pick="'+o.id+'"><span><b>'+esc(o.name)+'</b><small>'+esc(source)+' · '+clock(o.created)+'</small></span><span class="goodsBrief"><b>'+esc(o.input||'采购单图片')+'</b><small>'+esc(o.area)+' · 明天 '+esc(o.due)+(o.process?' · 净菜加工':' · 直配')+'</small></span><span class="stages">'+steps+'</span><span><b class="'+(o.held||blocked||o.step===2?'amber':'activeJob')+'">'+esc(stage)+'</b><small>'+esc(detail)+'</small></span></button>'
+ }).join('')||'<div class="idle">等待新订单 · 客户提交采购单或订单文件到达后自动处理</div>'
+ if(pendingBatch&&scope!=='real'){
+  const seen=pendingBatch.discovered
+  const banner='<div class="sweep"><b>'+ (seen?'已发现 '+pendingBatch.sources.length+' 笔待取订单':'正在巡检模拟渠道…')+'</b>'+pendingBatch.sources.map(source=>'<span>'+esc(source)+(seen?' · 1 单':'')+'</span>').join('')+'</div>'
+  if(scope==='wave')$('streams').innerHTML=banner
+  else $('streams').insertAdjacentHTML('afterbegin',banner)
+ }
+ $('staffing').innerHTML=['采购员','仓库管理员','净菜班组','分拣组','配送调度','计调员'].map(role=>{
+  const tasks=jobs.filter(x=>x.t.who===role&&x.t.status<2)
+  if(role==='计调员'&&!tasks.length)return ''
+  const active=tasks.filter(x=>x.t.status===1)
+  const ready=tasks.filter(x=>x.o.jobs.find(t=>t.status<2)===x.t&&!x.t.status)
+  const hint=active.length?active.map(x=>x.o.name).join('、'):ready.length?'待接收 '+ready.length+' 项':tasks.length?'等待上游':'暂无待办'
+  return '<div><span>'+tasks.length+' 待办</span><b>'+role+'</b><small title="'+esc(hint)+'">'+esc(hint)+'</small></div>'
+ }).join('')
+}
+function desk(){
+ $('dismiss').onclick=()=>$('board').close()
+ $('role').onchange=board
+ document.addEventListener('click',async e=>{
+  const target=e.target.closest('[data-job]')
+  if(!target)return
+  const {order,job,status}=target.dataset
+  target.disabled=true
+  try{await api('task',{id:order,job,status:Number(status)})}
+  catch(err){if($('board').open)$('board').close();toast(err.message)}
+  finally{await refresh()}
+ })
+ $('nav').insertAdjacentHTML('beforeend','<a class="homeLink" href="/">← 功能总览</a><a href="/operations">今日团餐运营</a><a href="/command">三维指挥中心</a><a href="/command?workbench=purchase">采购与备料</a>')
+ $('root').innerHTML='<main><div id="dayLink" class="row" style="padding:12px 16px;margin-bottom:16px;background:#123342;border:1px solid #25616a;border-radius:12px"><div><b>今日团餐 · 自动运营</b>　<small id="dayStatus">按份数核算用料、排班与运输</small></div><a class="primary" id="goDaily" href="/operations">进入运营中心 →</a></div><div class="row"><div><h1>实时订单</h1><small>次日食材配送　/　最近 120 笔，含演示</small></div><div class="row"><button id="teams">班组任务</button><select id="batch" aria-label="净菜演示重量"><option value="0.5">30 kg</option><option value="1" selected>60 kg</option><option value="2">120 kg</option><option value="3">180 kg</option></select><button id="processDemo">净菜加工演示</button><button id="demo">体验学校订单</button><button class="primary" id="run">▷ 全自动演示</button></div></div><div id="metrics" class="metrics"></div><section id="pipeline"><div class="head"><div class="row"><h2>自动收单与派工</h2><small id="summary"></small></div><div class="row"><select id="scope" aria-label="工作流范围"><option value="all">全部订单</option><option value="real">非演示订单</option><option value="wave">最近一批演示</option></select><button class="primary" id="multi">▷ 多单并发演示</button></div></div><div id="sources"><span class="watch" id="webState">客户网页 · 监听中</span><span id="fileState">正在检查本机订单目录…</span><span id="scanIssues"></span><small id="band"></small></div><div id="streams"></div><div id="staffing"></div></section><div class="grid"><section><div class="head"><h2>收件箱</h2><small id="amount"></small></div><input id="lookup" type="search" placeholder="搜索客户、单号或批次"><div class="filters" id="filters"></div><div id="queue"></div><div id="jobs"></div></section><section id="detail"></section><section id="inventory"></section></div></main>'
+ monitor();setInterval(monitor,3000)
+ $('scope').onchange=()=>{waveId='';pipeline()}
+ $('streams').onclick=e=>{
+  const row=e.target.closest('[data-pick]')
+  if(!row)return
+  selected=row.dataset.pick;filter='全部';$('lookup').value='';render()
+  $('detail').scrollIntoView({behavior:'smooth',block:'nearest'})
+ }
+ $('multi').onclick=async()=>{
+  $('multi').disabled=true
+  try{
+   const batch=await api('wave')
+   waveId=batch.wave;selected=batch.id;filter='全部';$('lookup').value=''
+   $('scope').value='wave';$('streams').scrollTop=0
+   await refresh()
+  }catch(e){toast(e.message)}finally{$('multi').disabled=false}
+ }
+ $('teams').onclick=()=>{board();$('board').showModal()}
+ $('lookup').oninput=()=>render()
+ $('processDemo').onclick=$('run').onclick=$('demo').onclick=async e=>{
+  e.target.disabled=true
+  try{const d=await api('send',{demo:true,batch:Number($('batch').value),process:e.target.id==='processDemo',auto:e.target.id!=='demo',name:'永联学校食堂',area:'北区',due:'07:00'});selected=d.id;$('lookup').value='';filter='全部';await refresh()}catch(e){toast(e.message)}finally{e.target.disabled=false}
+ }
+}
+function render(){
+ $('metrics').innerHTML=['收到订单','待补充','待客户确认','已确认'].map((label,i)=>'<div class="metric"><span class="symbol">'+icon(i)+'</span>'+label+'<b>'+orders.filter(o=>!i||o.step===[0,2,4,5][i]).length+'</b></div>').join('')
+ $('amount').textContent=orders.length+' 单'
+ $('filters').innerHTML=['全部','待补充','待客户确认','已确认'].map(f=>'<button class="'+(filter===f?'on':'')+'">'+f+'</button>').join('')
+ $('filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{filter=b.textContent;render()})
+ const q=$('lookup').value.trim().toLowerCase()
+ const visible=orders.filter(o=>[o.name,id(o),o.externalId,o.plan?.lot,o.plan?.transfer,o.plan?.purchase].join(' ').toLowerCase().includes(q)).filter(o=>filter==='全部'||status(o)===filter||(filter==='已确认'&&o.step===5))
+ const o=visible.find(v=>v.id===selected)||visible[0]
+ selected=o?.id||''
+ pipeline()
+ $('queue').innerHTML=visible.map(v=>'<button class="item '+(v===o?'active':'')+'" data-id="'+v.id+'"><div class="row"><b>'+esc(v.name)+'</b><small>'+clock(v.stamp)+'</small></div><p>'+esc(v.log[0].message)+'</p><div class="row"><small>'+(v.demo?'演示 · ':'')+id(v)+'</small>'+badge(v)+'</div></button>').join('')||'<div class="empty">暂无订单</div>'
+ $('queue').querySelectorAll('button').forEach(b=>b.onclick=()=>{selected=b.dataset.id;render()})
+ if($('board').open)board()
+ const tasks=o?.jobs||[]
+ $('jobs').innerHTML=tasks.length?'<div class="head"><h2>'+(o.demo?'模拟派工':'自动派工')+'</h2><small>已完成 '+tasks.filter(t=>t.status===2).length+' / '+tasks.length+'</small></div>'+tasks.map(t=>taskRow(o,t)).join(''):''
+ if(!o){
+  $('detail').innerHTML='<div class="empty"><h2>等待客户发来订单</h2>打开客户页发送采购清单，订单会自动出现在这里。<br><button class="primary" id="openClient">在本页体验下单</button></div>'
+  $('openClient').onclick=()=>preview()
+  $('inventory').innerHTML='<div class="head"><h2>订单与库存</h2></div><div class="empty">识别后显示库存缺口</div>';return
+ }
+ $('detail').innerHTML='<div class="head"><div><h2>'+esc(o.name)+'</h2><small>'+id(o)+'　'+esc(o.area)+' · 明天 '+esc(o.due)+'</small></div>'+badge(o)+'</div><div class="flow">'+['已收到','AI 识别','追问','查库存','确认',o.held?'转复核':'派工'].slice(0,o.step===5&&!tasks.length?5:6).map((v,i)=>{
+ const done=o.step>i||(i===5&&tasks.length>0),skip=i===2&&done&&!o.log.some(e=>e.step===2)
+ return '<div class="step '+(done?'done':o.step===i?'now':'')+'"><b>'+(done?'✓':i+1)+'</b>'+(skip?'免追问':v)+'</div>'}).join('')+'</div>'+chat(o)+'<div class="hint">'+(o.demo?'模拟演示 · 固定样例，不调用模型或写入采购。':o.externalId?'文件收单 · '+esc(o.externalId)+' · 本机商品匹配':'客户网页来单 · 系统自动处理')+'</div>'
+ $('inventory').innerHTML='<div class="head"><h2>订单与库存</h2><small>'+o.rows.length+' 项商品</small></div><div class="pad">'+goods(o)+'<div class="supply"><b>'+['已接收','识别中','等待客户补充','核对库存','等待客户确认','处理结果'][o.step]+'</b><p>'+esc(o.log.at(-1).message)+'</p></div><p class="note">按模拟库存扣除已确认需求。缺口不含采购安全余量。确认时再次校验。</p>'+(o.demo&&!o.auto?'<button class="primary" id="answer" style="width:100%;margin-top:16px">切换客户视角 ↗</button>':o.step===5&&!o.held&&!o.demo?'<p style="margin-top:20px"><a href="/command#purchase">查看采购需求 ↗</a></p>':'')+'</div>'
+ if(o.step===5&&!o.held)$('inventory').insertAdjacentHTML('beforeend','<div class="hint"><a class="primary" style="display:block;text-align:center" href="/command#order='+o.id+'" target="_blank" rel="noopener">查看本单 3D 推演 ↗</a></div>')
+ if(o.plan){
+  $('inventory').insertAdjacentHTML('beforeend',historyView(o))
+  const panel=$('inventory')
+  panel.querySelector('.head h2').textContent='确认时库存快照'
+  panel.prepend(panel.querySelector('.traceBox'))
+  const link=panel.querySelector('a.primary')
+  if(link)link.parentElement.style.display='none'
+  if(link)panel.querySelector('.traceBox').append(link)
+  if(link)link.style.marginTop='10px'
+  $('exportPlan').onclick=()=>exportPlan(o)
+  $('historyBtn').onclick=()=>{$('trailBody').replaceChildren($('eventsTpl').content.cloneNode(true));$('trail').showModal()}
+  if(openTrace&&o.id===location.hash.slice(1)){openTrace=false;$('historyBtn').click()}
+  if(o.demo||o.arrived)$('jobs').insertAdjacentHTML('beforeend','<div class="hint"><a target="_blank" rel="noopener" href="/customer#'+o.id+'">客户订单与签收 ↗</a></div>')
+ }
+ if(o.externalId&&o.step<5)$('inventory').insertAdjacentHTML('beforeend','<div class="hint"><a target="_blank" rel="noopener" href="/customer#'+o.id+'">查看确认页 ↗</a></div>')
+ if(o.demo&&o.auto&&o.step===4)$('inventory').querySelector('.supply b').textContent='自动确认中'
+ if($('answer'))$('answer').onclick=()=>preview(o.id)
+}
+function customer(){
+ document.title='食忆 · 客户下单'
+ $('pageTitle').textContent='客户下单'
+ $('nav').insertAdjacentHTML('beforeend','<a class="homeLink" href="/">← 功能总览</a><button id="todayMeal">今日团餐下单</button>')
+ document.body.insertAdjacentHTML('beforeend',`<dialog id="mealBook"><form id="mealForm"><div class="head"><h2>今日团餐 · 本机订餐</h2><button type="button" id="mealClose">关闭</button></div><div class="pad"><label>客户名称<input id="mealName" required maxlength="36"></label><label>客户类型<select id="mealKind"><option>企业</option><option>学校</option></select></label><label>午餐份数<input id="mealLunch" type="number" min="0" max="50000" required value="0"></label><label>晚餐份数<input id="mealDinner" type="number" min="0" max="50000" required value="0"></label><p id="mealMsg" class="note">今日鸡腿饭套餐，按份订餐。同一客户每天提交一次。</p><button class="primary" id="mealSend">提交订餐</button></div></form></dialog>`)
+ $('todayMeal').onclick=()=>$('mealBook').showModal()
+ $('mealClose').onclick=()=>$('mealBook').close()
+ $('mealForm').onsubmit=async e=>{
+  e.preventDefault()
+  $('mealSend').disabled=true
+  try{
+   const r=await fetch('/daily',{method:'POST',headers:{'X-Food':'1','Content-Type':'application/json'},body:JSON.stringify({action:'book',name:$('mealName').value,kind:$('mealKind').value,lunch:$('mealLunch').valueAsNumber,dinner:$('mealDinner').valueAsNumber})})
+   const data=await r.json()
+   if(data.error)throw Error(data.error)
+   $('mealMsg').textContent=data.date+' · 订单 '+data.id.slice(0,8)+' 已收到，'+(data.running?'已纳入运营计划':'等待运营中心启动')
+   $('mealSend').textContent='已提交'
+  }catch(err){$('mealMsg').textContent=err.message;$('mealSend').disabled=false}
+ }
+ $('root').innerHTML='<div id="client"><section><div class="head"><h2>明日食材配送</h2><button id="new">新订单</button></div><div id="conversation"></div><div class="pad" id="compose"><div class="fields"><label>客户名称<input id="name" maxlength="36" placeholder="学校 / 食堂"></label><label>配送片区<select id="area">'+['东区','南区','西区','北区','中心区'].map(x=>'<option>'+x+'</option>').join('')+'</select></label><label>明日送达<input id="due" type="time" value="07:00"></label></div><div class="row"><b>采购清单</b><button id="sample">填入示例</button></div><textarea id="message" rows="5" maxlength="3500" placeholder="每行填写商品、数量和单位"></textarea><input type="file" id="image" accept="image/jpeg,image/png"><p class="note">文字或图片二选一。发送后交由云端模型识别。自动模式下，补充完整后直接提交，缺货会派给采购员。</p><label class="auto"><input type="checkbox" id="process">蔬菜净选加工（其他食材直配）</label><label class="auto"><input type="checkbox" id="auto" checked>识别完整后自动确认并派工</label><div class="tools"><button class="primary" id="send">发送采购单</button></div></div></section></div>'
+ $('new').onclick=()=>{location.hash='';location.reload()}
+ $('sample').onclick=()=>{$('name').value='永联学校食堂';$('area').value='北区';$('message').value='土豆50斤，西红柿30斤，大白菜2袋'}
+ $('send').onclick=async()=>{
+  const file=$('image').files[0],text=$('message').value.trim()
+  if(file&&text)return toast('请选择图片或文字其中一种')
+  if(file&&file.size>6000000)return toast('请上传 6 MB 以内的照片')
+  $('send').disabled=true
+  try{
+   const image=file?await new Promise((ok,fail)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=fail;r.readAsDataURL(file)}):null
+   const result=await api('send',{process:$('process').checked,auto:$('auto').checked,name:$('name').value,due:$('due').value,area:$('area').value,text,image})
+   mine=result.id;history.replaceState(null,'','#'+mine);await refresh()
+  }catch(e){toast(e.message)}finally{$('send').disabled=false}
+ }
+}
+function conversation(o){
+ const pending=$('reply')?.dataset.rev===String(o.rev)?$('reply').value:''
+ $('compose').hidden=true
+ $('conversation').innerHTML='<div class="pad"><div class="row"><b>'+esc(o.name)+'</b>'+badge(o)+'</div><small>'+id(o)+' · '+esc(o.area)+' · 明天 '+esc(o.due)+'</small></div>'+chat(o)+'<div class="pad">'+goods(o)+([2,4].includes(o.step)?'<textarea id="reply" rows="2" placeholder="回复补充信息"></textarea><div class="tools"><button id="submitReply">发送补充</button>'+(o.step===4?'<button id="confirm" class="primary">确认订单</button>':'')+'</div>':'')+'<p class="note">'+(o.demo?'独立演示 · 不写入采购':o.step===5?'订单已提交':o.auto?'自动派工已开启，回复完整后将直接提交。':'回复会发送至云端识别，未确认前可补充修改。')+'</p></div>'
+ if(o.plan){
+  $('conversation').insertAdjacentHTML('beforeend','<div class="hint">'+(o.plan.kg?'净菜加工 '+o.plan.kg+' kg':'原料直配')+' · '+o.plan.lot+' · 预计 '+hm(o.plan.eta)+(o.signed?'<p class="ok">已签收 · '+esc(o.signed.signer)+' · '+stamp(o.signed.at)+'</p>':o.arrived?'<p>已登记送达，请核对实物后签收。</p><input id="signer" maxlength="32" placeholder="签收人"><button class="primary" id="sign">确认签收</button>':'<p>等待班组登记送达</p>')+'</div>')
+  if($('sign'))$('sign').onclick=async()=>{
+   try{await api('sign',{id:o.id,rev:o.rev,signer:$('signer').value});await refresh()}catch(e){toast(e.message)}
+  }
+ }
+ if($('reply')){
+  $('reply').dataset.rev=o.rev
+  $('reply').value=pending||(o.demo&&o.step===2?'每袋10公斤':'')
+  async function act(action){
+   const text=$('reply').value.trim()
+   if(action==='confirm'&&text)return toast('请先发送补充或清空输入框')
+   try{await api(action,{id:o.id,rev:o.rev,text});if($('reply'))$('reply').value='';await refresh()}catch(e){toast(e.message)}
+  }
+  $('submitReply').onclick=()=>act('reply')
+  if($('confirm'))$('confirm').onclick=()=>act('confirm')
+ }
+}
+async function dayInfo(){
+ const r=await fetch('/daily',{method:'POST',headers:{'X-Food':'1'},body:JSON.stringify({action:'get'})})
+ const d=await r.json()
+ if(d.orders.length||d.running){
+  $('dayStatus').textContent=(d.running?'运营中':'待启动')+' · '+d.total+' 份 · '+(d.am+d.pm)+' 车次 · '+d.missing+' 人缺口'
+  $('goDaily').href='/operations#local'
+ }
+}
+async function refresh(){
+ if(!client)dayInfo().catch(()=>{})
+
+ if(client&&!mine)return
+ const current=++ticket
+ try{
+  const data=await api(client?'get':'list',client?{id:mine}:{})
+  if(current!==ticket)return
+  if(client){
+   if(latest===data.order.rev)return
+   latest=data.order.rev;conversation(data.order)
+  }else{
+   if(orders.length&&data.orders.length&&data.orders[0].created>orders[0].created&&!orders.some(o=>o.id===data.orders[0].id)){selected=data.orders[0].id;filter='全部'}
+   if($('scope').value==='wave'&&data.orders.some(o=>!o.demo&&!orders.some(v=>v.id===o.id)))$('scope').value='all'
+   pendingBatch=data.pending;orders=data.orders;render()
+  }
+  const c=document.querySelector('.chat');if(c)c.scrollTop=c.scrollHeight
+ }catch(e){toast(e.message)}
+}
+if(client)customer();else desk()
+const stream=new EventSource('/events')
+stream.onmessage=()=>{if(!client)$('webState').textContent='客户网页 · 监听中';$('net').innerHTML='<span class="ok"><i class="dot"></i>实时连接</span>';refresh()}
+stream.onerror=()=>{if(!client)$('webState').textContent='客户网页 · 正在重连';$('net').textContent='正在重连…'}
+</script></html>

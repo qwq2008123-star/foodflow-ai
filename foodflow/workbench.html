@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>食忆 · AI 智能计调工作台</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23071224'/%3E%3Cpath d='M16 4 27 10.5V22L16 28 5 22V10.5Z M5 10.5 16 17 27 10.5M16 17V28' fill='none' stroke='%2345e6cf' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#071321;--panel:#0d2033;--panel2:#10283e;--line:#223c53;--line2:#31536c;--text:#eaf4ff;--soft:#a6bfd3;--muted:#7692a9;--mint:#4be7cf;--cyan:#61d8ff;--amber:#ffc36b;--red:#ff917e;--violet:#bba8ff;--green:#70edb0;--shadow:0 18px 50px #0208124a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--text);font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;background:radial-gradient(1100px 620px at 12% -10%,#113f5066,transparent 60%),radial-gradient(900px 600px at 100% 0,#1a336066,transparent 58%),var(--bg);min-height:100vh;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}button:disabled{opacity:.5;cursor:default}
+[hidden]{display:none!important}
+.shell{width:min(1500px,calc(100% - 52px));margin:0 auto}
+#topbar{position:sticky;top:0;z-index:30;background:#081729ed;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+#topbar .in{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;flex:none}.brand svg{width:32px;height:35px}.brand b{font-size:18px;letter-spacing:.02em;display:block;line-height:1.25}.brand b span{color:var(--mint);font-weight:600;margin-left:8px;padding-left:10px;border-left:1px solid #2b4c65}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.tabs{display:flex;gap:5px;background:#0b1b2d;border:1px solid #203d54;padding:3px;border-radius:10px}
+.tabs button{border:0;background:none;border-radius:7px;padding:5px 12px;color:#91adc3;font-size:13px;white-space:nowrap;position:relative}
+.tabs button.on{background:#123b46;color:#9ef9eb;box-shadow:inset 0 0 0 1px #2a6b73}
+.tabs button .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#ffb868;margin-left:5px;vertical-align:middle}
+.topActions{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap}
+.tag{font-size:12px;padding:4px 9px;border-radius:999px;border:1px solid #284860;background:#0c2033;color:#9fbdd1;white-space:nowrap}
+.tag.good{color:#7df3d9;border-color:#275e64;background:#0c3035}.tag.warn{color:var(--amber);border-color:#6e563c;background:#332a20}
+.navbtn,.btn{border:1px solid #31516a;background:#10273b;border-radius:8px;padding:7px 12px;color:#d3e5f2;font-size:13px;transition:.15s;white-space:nowrap}
+.navbtn.mapBtn{color:#9df7e8;border-color:#2b7175;background:#0d303b}
+.navbtn:hover,.btn:hover{border-color:var(--mint);color:#8ff5e5}
+.btn.primary{background:linear-gradient(120deg,#54ecd2,#5ddcff);color:#052328;border:0;font-weight:700;padding:9px 16px;box-shadow:0 6px 20px #37e3d033}
+.btn.primary:hover{filter:brightness(1.07);color:#052328}
+.btn.danger{border-color:#75453d;background:#382220;color:#ffc0b0}.btn.danger:hover{border-color:#ff917e;color:#ffd6ca}
+.btn.ghost{background:#0b1b2d;color:#a8c3d7}
+main{padding:24px 0 58px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:100;background:#113d42;border:1px solid #2a8a82;padding:9px 18px;border-radius:10px;color:#cffff4;box-shadow:var(--shadow);max-width:90vw}.toast:empty{display:none}
+/* Tour bar */
+body.tourMode #topbar{display:none}
+body.touring #content{pointer-events:none}
+#tour{position:sticky;top:0;z-index:40;max-width:1500px;margin:0 auto;background:linear-gradient(130deg,#0e2d40,#0b1e32 58%,#13223c);border:1px solid #2c546c;border-top:0;border-radius:0 0 18px 18px;box-shadow:0 18px 55px #0008}
+#tour[hidden]{display:none}
+#tour .tTop{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;padding:13px 26px 9px}
+#tour .tBrand{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:650;white-space:nowrap}#tour .tBrand svg{width:29px;height:32px}#tour .tBrand span{color:var(--mint);font-weight:600;padding-left:10px;margin-left:3px;border-left:1px solid #36576c}
+#tourSteps{display:flex;gap:4px;flex-wrap:wrap;flex:1}#tourSteps i{font-style:normal;display:inline-flex;align-items:center;gap:5px;border:1px solid #29485e;background:#0b1c2e;color:#819eb4;border-radius:999px;padding:3px 8px;font-size:11px;white-space:nowrap}
+#tourSteps i b{font-weight:700;font-size:10px;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#16314a}
+#tourSteps i.now{border-color:#4adcc8;color:#c1fff5;background:#0f3a3e;box-shadow:0 0 0 3px #45e6cf12}#tourSteps i.now b{background:#56ecd2;color:#06251f}
+#tourSteps i.done{color:#8bdfd1;border-color:#285463}#tourSteps i.done b{background:#18444b;color:#69ebd1}
+#tour .tActions{display:flex;gap:7px;margin-left:auto}#tour .tActions button,#tour .tActions a{padding:5px 11px;border:1px solid #31516a;border-radius:7px;background:#10283d;color:#cfe3f1;font-size:12px}
+#tour .tNow{display:flex;gap:11px;align-items:flex-start;padding:10px 26px 13px;margin:0 0;border-top:1px solid #224155}
+#tour .pulse{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px #4ee7c422;margin-top:6px;flex:none;animation:pulse 1.8s infinite}
+#tour[data-tone=warn] .pulse{background:var(--amber);box-shadow:0 0 0 4px #ffbd6822}#tour[data-tone=done] .pulse{background:#67e8a5;animation:none;box-shadow:0 0 0 4px #67e8a522}#tour[data-paused=true] .pulse{animation:none;opacity:.5}
+@keyframes pulse{50%{opacity:.45;transform:scale(.78)}}
+#tour strong{display:block;font-size:15px;color:#f2fcff}#tour p{margin:2px 0 0;color:#b4d0df;font-size:13px}#tour .count{margin-left:auto;color:#82a3b9;font-size:11px;letter-spacing:.08em;white-space:nowrap}
+/* Order heading */
+.orderHead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:4px 0 15px}
+.eyebrow{margin:0 0 4px;color:var(--mint);font-size:12px;letter-spacing:.13em;font-weight:600}
+h1{margin:0;font-size:clamp(24px,2.25vw,34px);line-height:1.3;letter-spacing:-.01em;font-weight:700}
+.orderMeta{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.orderMeta span{font-size:12px;padding:3px 9px;border-radius:7px;border:1px solid #264259;background:#0c2033;color:#a9c3d6}.orderMeta span b{font-weight:500;color:#def0fb}
+.stateBox{display:flex;align-items:center;gap:11px;border:1px solid #2a5268;background:#0d2637;border-radius:13px;padding:9px 14px;min-width:260px}
+.stateBox .bar{width:4px;height:31px;border-radius:4px;background:var(--mint);box-shadow:0 0 12px #4be7cf88}.stateBox small{display:block;color:#81a2b8;font-size:11px;line-height:1.4}.stateBox b{font-size:16px;display:block;line-height:1.4}
+.stateBox.amber .bar{background:var(--amber);box-shadow:0 0 12px #ffc36b88}.stateBox.amber b{color:#ffd492}.stateBox.red .bar{background:var(--red);box-shadow:0 0 12px #ff917e88}.stateBox.red b{color:#ffb5a8}.stateBox.mint .bar{background:var(--mint)}
+.stateBox .sNote{color:#a9c3d7;font-size:12px;line-height:1.55}
+.stateBox>div:last-child{min-width:0}
+/* Main flow */
+#flow{display:flex;align-items:center;gap:0;border:1px solid var(--line);background:linear-gradient(180deg,#0e2236,#0b1c2e);border-radius:14px;padding:12px 16px;overflow:auto;margin-bottom:18px}
+.step{display:flex;align-items:center;gap:7px;white-space:nowrap;color:#6f8ca4;font-size:12.5px}.step i{font-style:normal;display:grid;place-items:center;width:21px;height:21px;border-radius:50%;border:1px solid #2a475e;background:#0b1c2d;font-size:10px;font-weight:650;flex:none}
+.step.done{color:#a8d9d3}.step.done i{background:#153f45;border-color:#2a6d70;color:#61eacf}.step.now{color:#e8fdff;font-weight:600}.step.now i{background:var(--mint);border-color:var(--mint);color:#052421;box-shadow:0 0 0 4px #45e6cf1c}.step.paused{color:#ffc9bd}.step.paused i{background:#4a2825;border-color:#c66c5c;color:#ffd0c5}
+.stepLine{height:1px;flex:1;min-width:15px;background:#2a5066;margin:0 9px}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;padding:3px 8px;border-radius:6px;border:1px solid #2a4d65;background:#102940;color:#a4c6da;white-space:nowrap}.badge.mint{color:#73efd7;border-color:#28625e;background:#0d3238}.badge.amber{color:#ffd18c;border-color:#6c5438;background:#33291e}.badge.red{color:#ffb6a6;border-color:#76453d;background:#351f21}.badge.violet{color:#d0c3ff;border-color:#4b4380;background:#211f40}.badge.blue{color:#9fdcff;border-color:#2f5874;background:#0e2b41}
+/* Intake */
+.intake{display:grid;grid-template-columns:minmax(280px,.9fr) minmax(440px,1.38fr) minmax(280px,.84fr);gap:16px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:16px;background:linear-gradient(155deg,#10263a,#0b1b2d);box-shadow:var(--shadow);overflow:hidden;min-width:0}
+.pHead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid #1e374d}.pHead h2{margin:0;font-size:16px;font-weight:650;display:flex;align-items:center;gap:9px}.pHead h2 em{font-style:normal;font-size:11px;color:var(--mint);letter-spacing:.1em;border:1px solid #27596a;background:#0c3039;border-radius:6px;padding:1px 6px}
+.pBody{padding:16px 18px}
+.paper{background:linear-gradient(160deg,#f5efdf,#e9dfc8);color:#232a2c;border-radius:5px;padding:19px 20px 17px;position:relative;transform:rotate(-.6deg);box-shadow:0 13px 24px #0007,inset 0 0 36px #b3935c22;font-family:"Kaiti SC","STKaiti","KaiTi","FangSong",serif;font-size:19px;line-height:1.75;letter-spacing:.03em;min-height:205px;overflow:hidden}
+.paper:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 33px,#8b6e4520 34px);pointer-events:none}
+.paper pre{margin:0;white-space:pre-wrap;font:inherit;position:relative;z-index:1}.paper .stamp{position:absolute;right:12px;bottom:9px;font:600 10px/1.3 -apple-system,"PingFang SC",sans-serif;color:#9e4c3b;border:1px solid #9e4c3b88;border-radius:4px;padding:3px 6px;transform:rotate(4deg);letter-spacing:.08em;opacity:.8}
+.voice{margin-top:16px}
+.bubble{border:1px solid #2b4960;background:#0c2033;border-radius:12px 12px 12px 4px;padding:10px 12px;margin-top:9px;color:#c6dbea;font-size:13px}
+.bubble small{display:flex;justify-content:space-between;gap:8px;color:#7f9eb4;font-size:11px;margin-bottom:3px}.bubble.cust{border-color:#2a6769;background:#0e3038;color:#d0f8f1}.bubble.ai{border-color:#385270}.bubble.ask{border-color:#755a3e;background:#2e261c;color:#ffdba1;box-shadow:0 0 0 3px #ffc36b0c}
+.bubble strong{font-weight:600}
+.note{color:var(--muted);font-size:12px;line-height:1.7}
+.tableWrap{overflow-x:auto}
+.lines{width:100%;border-collapse:collapse;font-size:13px}.lines th{text-align:left;color:#7f9eb5;font-weight:500;font-size:11.5px;letter-spacing:.04em;padding:0 8px 8px;border-bottom:1px solid #274159;white-space:nowrap}.lines td{padding:11px 8px;border-bottom:1px solid #1b3449;vertical-align:middle}.lines tr:last-child td{border-bottom:0}
+.rawName{display:block;color:#d7e8f4;font-weight:600}.rawName small{display:block;color:#7e9bb1;font-weight:400;font-size:11.5px;margin-top:1px}
+.arrow{color:#4d7991;margin-right:5px}.sku{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#6fe9da;background:#0d313b;border:1px solid #1f5a63;padding:3px 5px;border-radius:5px;margin-left:5px;white-space:nowrap}
+.qty{display:block;font-weight:700;font-size:15px;color:#f1fbff;white-space:nowrap}.qty small{font-weight:400;color:#90aec4;font-size:11.5px;margin-left:2px}.qty.pending{color:var(--amber)}.conv{display:block;color:#829fb6;font-size:11.5px;margin-top:2px}
+.lineNote{font-size:11.5px;color:#8eafc3;line-height:1.55}.lineNote.pending{color:#ffce84}.lineNote.amended{color:#7df0d8}
+.summaryStrip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:13px;padding:10px 12px;border:1px solid #245063;background:#0c2836;border-radius:10px;color:#afd2df;font-size:12.5px}.summaryStrip b{color:#8df4e2}
+.aiBox{display:flex;flex-direction:column;gap:11px}
+.aiTitle{display:flex;gap:10px;align-items:flex-start}.aiIcon{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#155566,#173252);border:1px solid #2b7580;display:grid;place-items:center;color:#7ff3e6;flex:none;font-size:15px;box-shadow:0 0 20px #3de2d31a}
+.aiTitle h3{margin:0;font-size:17px;line-height:1.45;font-weight:650}.aiTitle p{margin:4px 0 0;color:#9dbdd1;font-size:12.5px;line-height:1.7}
+.miniStats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.miniStats div{border:1px solid #254258;background:#0b1e30;border-radius:9px;padding:8px 9px}.miniStats b{display:block;font-size:18px;line-height:1.3;color:#effcff}.miniStats span{font-size:10.5px;color:#839fb5}.miniStats .a{color:var(--amber)}.miniStats .m{color:var(--mint)}
+.nextCard{border:1px solid #2a5669;border-radius:11px;background:#0b2434;padding:11px 12px;color:#b8d5e3;font-size:12.5px}.nextCard b{color:#edf9ff}.nextCard ol{margin:6px 0 0;padding-left:17px}.nextCard li{margin:3px 0}
+.aiBox .btn{width:100%;text-align:center;margin-top:2px}.aiHint{color:#7e9eb4;font-size:11.5px;line-height:1.65;margin:0}
+/* Fulfillment plan */
+.planBlock{margin-top:16px}.planBlock h3{margin:0 0 9px;font-size:13px;color:#a8c9db;font-weight:600;letter-spacing:.03em}
+.alloc{border:1px solid #203e55;background:#0b1d2f;border-radius:10px;margin-bottom:7px;padding:10px 11px;display:grid;grid-template-columns:95px 1fr auto;gap:8px;align-items:center}.alloc b{font-size:13px}.alloc .need{font-weight:700;color:#ecfbff;white-space:nowrap}.alloc .need small{font-weight:400;color:#8ca9bf;margin-left:3px;font-size:11px}
+.sources{display:flex;gap:6px;flex-wrap:wrap}.source{font-size:11.5px;border:1px solid #2a5266;border-radius:7px;padding:4px 7px;background:#0d2839;color:#c3ddec;line-height:1.45}.source b{color:#fff;font-weight:600}.source.transfer{border-color:#7d623e;background:#2f271b;color:#ffe0a8}.source.produce{border-color:#3d4c8b;background:#1b2146;color:#cec9ff}.source small{display:block;border:0;background:none;color:#8ba6b9;font-size:10px;margin:0;padding:0}
+.trailBox{margin-top:13px;border:1px solid #203a50;border-radius:11px;overflow:hidden}.trailBox summary{cursor:pointer;padding:10px 12px;color:#a7c8d9;background:#0c2033;font-size:12.5px;list-style:none;display:flex;justify-content:space-between}.trailBox summary:after{content:"展开 ＋";color:#7595ab}.trailBox[open] summary:after{content:"收起 －"}.trail{list-style:none;margin:0;padding:6px 14px 12px;max-height:230px;overflow:auto}.trail li{display:grid;grid-template-columns:46px 88px 1fr;gap:8px;padding:8px 0;border-bottom:1px dashed #1c3449;font-size:12px;color:#a9c4d6}.trail li:last-child{border:0}.trail time{color:#6f92aa}.trail b{font-weight:600;color:#8edfd7}.trail li[data-role=客户] b{color:#8fd3ff}.trail li[data-role=模拟审批台] b,.trail li[data-role=执行结果] b{color:#ffd18c}
+/* Exception */
+.incidentHero{display:flex;align-items:flex-start;gap:16px;border:1px solid #7d4d43;border-radius:16px;padding:18px 21px;background:linear-gradient(120deg,#371e23,#172334 68%);box-shadow:var(--shadow);margin-bottom:15px;flex-wrap:wrap}
+.incidentHero.approved{border-color:#7e6542;background:linear-gradient(120deg,#332b1f,#142333 68%)}.incidentHero.closed{border-color:#287263;background:linear-gradient(120deg,#0e3b38,#102333 68%)}
+.warnIcon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:#6e2a26;border:1px solid #b8574c;color:#ffd3c9;font-size:24px;font-weight:800;flex:none;box-shadow:0 0 28px #ff756733}.approved .warnIcon{background:#654f2c;border-color:#c6964e;color:#ffe0a3;box-shadow:0 0 28px #ffb95122}.closed .warnIcon{background:#145148;border-color:#35c7a8;color:#91ffea;box-shadow:0 0 28px #3be5cb22}
+.incidentHero h2{margin:1px 0 4px;font-size:23px;line-height:1.4;font-weight:680}.incidentHero p{margin:0;color:#b8cddd;font-size:13px;line-height:1.72}.incidentHero .inMeta{color:#e6c7bf;font-size:11.5px;letter-spacing:.06em;margin-bottom:3px}.incidentHero.approved .inMeta{color:#edd09e}.closed .inMeta{color:#82e4d2}
+.incidentHero .heroMain{flex:1;min-width:260px}.heroSide{display:flex;flex-direction:column;gap:6px;align-items:flex-end}.heroSide .badge{padding:5px 10px;font-size:12px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}.metric{border:1px solid #254258;border-radius:13px;padding:13px 16px;background:linear-gradient(135deg,#102a40,#0d1f32);min-width:0}.metric span{display:block;color:#8aa8bd;font-size:12px}.metric b{display:block;font-size:26px;line-height:1.45;font-weight:650;letter-spacing:-.01em}.metric small{display:block;color:#7f9eb4;font-size:11.5px;line-height:1.55}.metric.avoid b{color:var(--amber)}.metric.save b{color:var(--mint)}.metric.loss b{color:#ffb1a3}.metric.exposure b{color:#e7f5ff}
+.stageBoard{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:15px}.stageCard{position:relative;border:1px solid #28465d;border-radius:13px;padding:11px 12px 10px;background:#0d2033;min-width:0;overflow:hidden}.stageCard:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#48738d}.stageCard.s0:before{background:#ffc36b}.stageCard.s1:before{background:#62d7ff}.stageCard.s2:before{background:#b8a8ff}.stageCard.s3:before{background:#ff9a86}.stageCard.s4:before{background:#ff7a6e}
+.stageCard h4{margin:0 0 5px;font-size:11.5px;color:#8fafc3;font-weight:500;letter-spacing:.03em}.stageCard .big{font-size:19px;font-weight:680;color:#f0faff;line-height:1.4}.stageCard .big small{font-size:11px;color:#90afc4;font-weight:400;margin-left:3px}.stageItem{display:flex;justify-content:space-between;gap:6px;font-size:11.5px;color:#a9c5d7;margin:3px 0}.stageItem b{color:#e8f7ff}.stageCard .act{display:inline-block;margin-top:5px;font-size:10.5px;padding:2px 6px;border-radius:5px;background:#102d40;color:#8cd9e8;border:1px solid #27536b}.stageCard.s0 .act{color:#ffd38d;border-color:#5c4b33;background:#2c271e}.stageCard.s2 .act{color:#d0c3ff;border-color:#453e75;background:#201e3c}.stageCard.s3 .act,.stageCard.s4 .act{color:#ffc5b8;border-color:#67423a;background:#2e2222}
+.decisionBar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border:1px solid #2e5e71;background:linear-gradient(110deg,#0e3141,#0d2235);border-radius:13px;padding:12px 16px;margin-bottom:15px}.decisionBar .hint{min-width:220px;flex:1}.decisionBar .hint b{font-size:14px;color:#effcff}.decisionBar .hint small{display:block;color:#91b3c8;font-size:12px;margin-top:2px}.decisionBar .acts{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.decisionBar.done{border-color:#266256;background:linear-gradient(110deg,#0d3635,#0c2230)}
+.plansGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:start}.planCard{border:1px solid #26445a;border-radius:14px;background:linear-gradient(150deg,#10263a,#0b1c2e);box-shadow:0 10px 28px #02081240;overflow:hidden;min-width:0}.planCard.urgent{border-color:#795042;box-shadow:0 10px 28px #02081240,inset 3px 0 #de865e}.planCard.unproduced{border-color:#3b5f65;box-shadow:0 10px 28px #02081240,inset 3px 0 #58dac4}.planCard.executed{border-color:#2b6d64}.planTop{display:flex;justify-content:space-between;gap:10px;padding:13px 16px 10px;align-items:flex-start}.planId{font:600 10.5px/1.4 ui-monospace,Menlo,monospace;color:#6fd9e2;letter-spacing:.07em}.planTop h3{margin:2px 0 0;font-size:19px;font-weight:680;line-height:1.35}.planTop h3 small{font-size:12px;font-weight:400;color:#92b3c9;margin-left:5px}
+.planBody{padding:0 16px 14px}.lotMeta{display:grid;grid-template-columns:1.15fr 1.25fr .95fr;gap:6px 10px;background:#0a1b2c;border:1px solid #1e394f;border-radius:9px;padding:9px 10px;margin-bottom:10px}.lotMeta div{min-width:0}.lotMeta span{display:block;color:#708fa6;font-size:10.5px}.lotMeta b{display:block;font-size:11.5px;color:#c6dcea;font-weight:500;overflow-wrap:anywhere}.lotMeta .wide{grid-column:span 2}
+.actionLine{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}.actionLine strong{font-size:13.5px;font-weight:650;color:#effcff}.actionTag{font-size:11px;padding:2px 7px;border-radius:5px;background:#143b47;border:1px solid #286471;color:#75e9d8}.urgent .actionTag{background:#3a2721;border-color:#7d5041;color:#ffcbab}.actionTag.warn{background:#3a2f20;border-color:#725b39;color:#ffda94}
+.dests{display:flex;flex-direction:column;gap:6px;margin:9px 0}.dest{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:9px 10px;border:1px solid #225063;border-radius:9px;background:#0c2536}.dest .who{font-size:13px;font-weight:650;color:#ecfbff}.dest .who small{font-weight:400;color:#7898af;font-size:10.5px;margin-left:5px}.dest .share{font-size:17px;font-weight:700;color:#7ff3d9;white-space:nowrap}.dest .why{grid-column:1/-1;color:#96b7cc;font-size:11.5px;line-height:1.6}.dest .facts{grid-column:1/-1;display:flex;gap:5px 10px;flex-wrap:wrap;color:#83a5bb;font-size:11px}.dest .facts b{color:#c4e1ef;font-weight:500}.reroute{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:11.5px;color:#ffd29a;background:#32251d;border:1px dashed #805b3a;border-radius:7px;padding:6px 8px;margin-bottom:7px}
+.requires{margin:8px 0 0;padding:8px 10px;border-radius:8px;background:#0a1a2a;border:1px solid #1e384e}.requires div{display:flex;gap:6px;color:#94b3c9;font-size:11.5px;line-height:1.65;margin:2px 0}.requires div:before{content:"✓";color:#55dfca;flex:none}.requires div.warn:before{content:"!";color:#ffbf6a}
+.planFoot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;padding-top:9px;border-top:1px solid #1b354a;color:#87a8bd;font-size:11.5px}.planFoot b{color:#d7ecf6;font-weight:600}.planFoot .loss b{color:#ffc0a8}.planFoot .none{color:#65e3cb}
+.executedNote{margin-top:9px;border-radius:8px;border:1px solid #2a6c63;background:#0d3336;color:#b3f5e6;padding:8px 10px;font-size:12px;line-height:1.65}.executedNote b{color:#84ffea}
+.guard{margin-top:8px;border:1px solid #283f53;border-radius:8px;background:#0a1b2b}.guard summary{cursor:pointer;list-style:none;padding:7px 10px;color:#91abc0;font-size:11.5px;display:flex;justify-content:space-between}.guard summary:after{content:"＋"}.guard[open] summary:after{content:"－"}.guard ul{list-style:none;margin:0;padding:0 10px 8px}.guard li{font-size:11.5px;color:#8fa9bc;padding:4px 0;border-top:1px dashed #20374b}.guard li b{color:#e0b4a6;font-weight:600}.guard li em{font-style:normal;color:#6b8ca3;margin-left:5px}
+.report{border:1px solid #2a7065;border-radius:16px;background:linear-gradient(145deg,#0d3438,#0c2034 62%);box-shadow:var(--shadow);padding:19px 21px;margin-top:16px}.reportHead{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;flex-wrap:wrap;margin-bottom:13px}.reportHead .eyebrow{color:#70ecd4}.reportHead h2{margin:0;font-size:22px;font-weight:680}.reportHead p{margin:3px 0 0;color:#8eb9c2;font-size:12px}.reportBadge{border:1px solid #328777;border-radius:8px;padding:5px 10px;color:#9cffe9;background:#0f4041;font-size:12px;font-weight:600;transform:rotate(-1.2deg)}
+.reportGrid{display:grid;grid-template-columns:1.15fr 1.4fr .9fr;gap:14px;align-items:start}.reportCol h3{margin:0 0 8px;font-size:12px;color:#8ecfc9;letter-spacing:.06em;font-weight:600}
+.destReport{display:flex;flex-direction:column;gap:6px}.destReport div{border:1px solid #245263;border-radius:9px;background:#0b2534;padding:8px 10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.destReport b{font-size:13px;color:#e6fbff}.destReport span{color:#a6cfda;font-size:12px}.destReport em{font-style:normal;color:#6fe7ce;font-size:12px;white-space:nowrap}
+.savedList{margin:0;padding:0;list-style:none}.savedList li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed #25505b;color:#a8cfd2;font-size:12.5px}.savedList li:last-child{border:0}.savedList b{color:#effeff;font-weight:600}.savedList .ok{color:#70f2cb}
+.audit{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:#0b1b2c;overflow:hidden}.audit summary{cursor:pointer;list-style:none;padding:11px 15px;color:#a8c9da;font-size:12.5px;display:flex;justify-content:space-between;gap:10px}.audit summary:after{content:"展开 ＋";color:#7395ac}.audit[open] summary:after{content:"收起 －"}.audit .trail{max-height:275px;padding:0 15px 8px}.audit .trail li{grid-template-columns:46px 102px 1fr}
+.twin{margin-top:14px;border:1px solid #213d54;border-radius:13px;background:#0b1c2d;overflow:hidden}.twin summary{cursor:pointer;list-style:none;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#b4cfde;font-size:13px}.twin summary:after{content:"打开现场 ＋";color:#76e6d7;font-size:12px}.twin[open] summary:after{content:"收起 －"}.twin .twinLinks{display:flex;gap:7px;flex-wrap:wrap;padding:0 16px 11px}.twin iframe{display:block;width:100%;height:560px;border:0;border-top:1px solid #1d384e;background:#061221}
+footer{color:#67869d;font-size:11.5px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:21px 0 28px;border-top:1px solid #152d41;margin-top:25px}
+@media(max-width:1180px){.intake{grid-template-columns:minmax(260px,.9fr) minmax(420px,1.3fr)}.intake .aiPanel{grid-column:1/-1}.intake .aiBox{display:grid;grid-template-columns:1.2fr 1fr;align-items:start;gap:11px 18px}.aiBox .aiTitle{grid-column:1}.aiBox .miniStats{grid-column:1}.aiBox .nextCard{grid-column:2;grid-row:1/3}.aiBox .btn,.aiBox .aiHint{grid-column:1/-1}.reportGrid{grid-template-columns:1fr 1fr}.reportCol:last-child{grid-column:1/-1}.stageBoard{grid-template-columns:repeat(5,minmax(145px,1fr));overflow-x:auto;padding-bottom:3px}}
+@media(max-width:900px){.shell{width:min(100% - 28px,760px)}.brand small{display:none}.topActions .tagOpt{display:none}.plansGrid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.intake{grid-template-columns:1fr}.intake .aiPanel{grid-column:auto}.intake .aiBox{display:flex}.aiBox .nextCard,.aiBox .btn,.aiBox .aiHint,.aiBox .aiTitle,.aiBox .miniStats{grid-column:auto;grid-row:auto}.heroSide{align-items:flex-start;flex-direction:row;flex-wrap:wrap;width:100%;padding-left:60px}.reportGrid{grid-template-columns:1fr}.reportCol:last-child{grid-column:auto}.stateBox{min-width:0;width:100%}}
+@media(max-width:620px){.shell{width:min(100% - 22px,760px)}#topbar .in{padding:10px 0;gap:8px}.brand b{font-size:16px}.brand b span{display:block;border:0;margin:2px 0 0;padding:0;font-size:12px}.tabs{order:4;width:100%}.tabs button{flex:1}.topActions{margin-left:auto}.topActions .navbtn{padding:6px 9px;font-size:12px}.eyebrow{font-size:11px}main{padding-top:17px}.orderHead{gap:10px}.stateBox{padding:8px 11px}.metrics{gap:8px}.metric{padding:10px 11px}.metric b{font-size:22px}.incidentHero{padding:14px}.incidentHero h2{font-size:20px}.heroSide{padding-left:0}.alloc{grid-template-columns:1fr auto}.alloc .sources{grid-column:1/-1}.lotMeta{grid-template-columns:1fr 1fr}.lotMeta .wide{grid-column:1/-1}.decisionBar{padding:11px}.planTop{padding:12px 12px 9px}.planBody{padding:0 12px 12px}.trail li{grid-template-columns:42px 82px 1fr!important}.pBody,.pHead{padding-left:13px;padding-right:13px}.paper{font-size:18px;padding:16px 15px}#tour .tTop{padding:10px 13px 8px}#tour .tBrand{font-size:15px}#tourSteps{order:4;flex-basis:100%;gap:4px}#tour .tNow{padding:9px 13px 11px}#tour .count{display:none}#tour .tActions{margin-left:auto}.twin iframe{height:410px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header id="topbar"><div class="shell in">
+  <a class="brand" href="/" title="返回功能总览" aria-label="食忆 AI 智能计调工作台，返回总览">
+    <svg viewBox="0 0 40 42" fill="none" stroke="#4be7cf" stroke-width="2.2" stroke-linejoin="round"><path d="M20 2 37 11.5V30L20 40 3 30V11.5Z M3 11.5 20 21 37 11.5M20 21V40"/><path d="M3 11.5 20 2 37 11.5 20 21Z" fill="#4be7cf" fill-opacity=".9"/><path d="M12 7 28 16" stroke="#0a5260" stroke-width="2"/></svg>
+    <span><b>食忆<span>AI 智能计调工作台</span></b><small>一单到底 · 从非标接单到退单处置</small></span>
+  </a>
+  <div class="topActions"><span class="tag tagOpt">隔离演示账本 · 模拟数据</span><a class="navbtn mapBtn" href="/command" title="打开可交互的三维园区地图">🗺 三维地图 ↗</a><button class="navbtn" id="btnReset">从头开始</button><button class="btn primary" id="btnTour">▶ 一键演示</button><a class="navbtn" href="/">← 功能总览</a></div>
+</div></header>
+
+<section id="tour" hidden aria-label="一单到底演示导览" data-tone="">
+ <div class="tTop">
+  <div class="tBrand"><svg viewBox="0 0 40 42" fill="none" stroke="#4be7cf" stroke-width="2.4" stroke-linejoin="round"><path d="M20 2 37 11.5V30L20 40 3 30V11.5Z M3 11.5 20 21 37 11.5M20 21V40"/><path d="M3 11.5 20 2 37 11.5 20 21Z" fill="#4be7cf"/></svg>食忆<span>一单到底 · 自动演示</span></div>
+  <div id="tourSteps"></div>
+  <div class="tActions"><button id="tourPause" type="button">暂停导览</button><button id="tourReplay" type="button">重播</button><a href="/">退出去看板</a></div>
+ </div>
+ <div class="tNow"><span class="pulse"></span><div><strong id="tourTitle" aria-live="polite">正在准备演示…</strong><p id="tourText"></p></div><span class="count" id="tourCount"></span></div>
+</section>
+
+<main class="shell">
+ <section class="orderHead">
+  <div><p class="eyebrow">订单全生命周期 · 同一客户 / 同一订单 / 同一本台账</p><h1 id="orderTitle">永联学校 · 综合供餐订单</h1><div class="orderMeta" id="orderMeta"></div></div>
+  <div class="stateBox" id="stateBox"><span class="bar"></span><div><small>当前状态</small><b id="statusLabel">连接中</b><div class="sNote" id="statusNote">正在读取工作台数据…</div></div></div>
+ </section>
+ <nav id="flow" aria-label="订单生命周期"></nav>
+ <div id="content" aria-live="polite"></div>
+
+ <details class="twin" id="twinPanel"><summary>三维现场 · 在同一个工作台查看实时园区（可选）</summary><div class="twinLinks"><button class="navbtn" data-scene="air">园区航拍全景</button><button class="navbtn" data-scene="dock">二号仓月台</button><button class="navbtn" data-scene="line">中央厨房车间</button><span class="note" style="align-self:center">现场为独立渲染的现有三维园区，本页业务台账是隔离的模拟数据。</span></div><iframe id="twinFrame" title="食忆三维现场" loading="lazy"></iframe></details>
+ <footer><span>食忆 · 永润智配｜AI 智能计调工作台 · 模拟数据不写入企业真实业务</span><span>库存、批次、排班、金额、接收方需求均为可解释的演示数据，尚未连接真实 ERP／WMS／人事／外部平台。</span></footer>
+</main>
+<div id="notice" class="toast" role="status"></div>
+
+<script type="module">
+const $=s=>document.getElementById(s)
+const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const nfmt=n=>Number(n).toLocaleString('zh-CN',{maximumFractionDigits:2})
+const money=n=>'¥'+Number(n).toLocaleString('zh-CN',{minimumFractionDigits:0,maximumFractionDigits:2})
+const entryParams=new URLSearchParams(location.search),tourRequested=entryParams.has('demo'),resumeRequested=entryParams.has('resume')
+let d=null,busy=false,toastTimer,tourStarted=false
+function toast(msg){$('notice').textContent=msg;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('notice').textContent='',4200)}
+async function api(action,params={}){
+ const r=await fetch('/workbench-api',{method:'POST',headers:{'Content-Type':'application/json','X-Food':'1'},body:JSON.stringify({action,rev:d?.rev,...params})})
+ const data=await r.json();if(data.error)throw Error(data.error);return data
+}
+const statusInfo={
+ draft:['amber','待客户补充','大白菜每袋重量未确认，暂不入账、不占用库存。'],
+ ready:['mint','待确认计调','4 个品项已标准化，等待确认生成预留、调拨与生产计划。'],
+ fulfilling:['mint','履约中','订单已预留原料并下达生产与配送任务，目前尚无异常。'],
+ review:['red','退单冻结 · 待审批','学校临时退单，已停止相关任务；5 个实物批次方案等待模拟审批。'],
+ approved:['amber','审批通过 · 待执行','方案已模拟放行；尚未回写库存、车辆与工单。'],
+ closed:['mint','处置完成','全部实物批次已转配或改道，未投料尾批已撤销，结果已回写台账。']
+}
+const flowSteps=['非标接单','AI 识别','商品标准化','核库计调','调拨补货','加工配送','验收签收']
+function flowState(i){
+ if(!d)return ''
+ const st=d.status
+ if(st==='draft')return i<2?'done':i===2?'now':''
+ if(st==='ready')return i<3?'done':i===3?'now':''
+ if(st==='fulfilling')return i<5?'done':i===5?'now':''
+ return i<5?'done':i===5?'paused':''
+}
+function renderFlow(){
+ const parts=[]
+ flowSteps.forEach((name,i)=>{const cs=flowState(i);parts.push(`<span class="step ${cs}"><i>${cs==='done'?'✓':cs==='paused'?'!':i+1}</i>${name}${d?.status==='review'&&i===5?' · 已中止':''}</span>`);if(i<flowSteps.length-1)parts.push(`<span class="stepLine" style="${cs==='paused'||(d&&['review','approved','closed'].includes(d.status)&&i>=4)?'background:#8a5549':''}"></span>`)})
+ $('flow').innerHTML=parts.join('')
+}
+function auditList(entries,open=false){
+ return `<details class="audit" ${open?'open':''}><summary>全链路操作留痕 · ${entries.length} 条业务事件</summary><ol class="trail">${entries.map(e=>`<li data-role="${esc(e.role)}"><time>${esc(e.at)}</time><b>${esc(e.role)}</b><span>${esc(e.text)}</span></li>`).join('')}</ol></details>`
+}
+function render(){
+ const info=statusInfo[d.status]||['','未知状态','']
+ document.body.dataset.phase=d.status
+ $('btnReset').disabled=busy||tourActive
+ $('btnTour').disabled=busy||tourActive
+ $('btnTour').textContent=tourActive?'演示进行中…':'▶ 一键演示'
+ $('orderTitle').textContent=`${d.order.customer} · ${d.status==='draft'||d.status==='ready'?'综合采购订单':'综合供餐订单'}`
+ $('orderMeta').innerHTML=[`订单号 <b>${esc(d.order.id)}</b>`,`渠道 <b>${esc(d.order.channel)}</b>`,`要求送达 <b>${esc(d.order.due)}</b>`,`客户类型 <b>${esc(d.order.customerType)}</b>`].map(x=>`<span>${x}</span>`).join('')
+ $('stateBox').className='stateBox '+info[0];$('statusLabel').textContent=info[1];$('statusNote').textContent=info[2]
+ renderFlow()
+ $('content').innerHTML=d.incident?renderException():renderNormal()
+}
+function renderNormal(){
+ const s=d,pending=s.lines.filter(l=>l.status==='pending'),ok=s.lines.length-pending.length
+ const bubbleQuestion=s.question?`<div class="bubble ask"><small><span>${esc(s.question.from)}</span><span>${esc(s.question.at)}</span></small><strong>${esc(s.question.text)}</strong></div>`:''
+ const convo=s.status==='draft'?bubbleQuestion:`<div class="bubble cust"><small><span>客户补充 · 微信文字（模拟）</span><span>${esc(s.supplementAt)}</span></small>${esc(s.supplement)}</div><div class="bubble ai"><small><span>AI 计调助手</span><span>${esc(s.supplementAt)}</span></small>已把补充合并进原订单：马铃薯改为35kg、大白菜换算为20kg，没有重复新增商品行。</div>`
+ const rows=s.lines.map(l=>{
+  const isPending=l.status==='pending'
+  const qty=isPending?'待补充':`${nfmt(l.qty)} <small>${esc(l.unit)}</small>`
+  const cls=l.status==='pending'?'pending':l.status==='amended'?'amended':''
+  return `<tr><td><span class="rawName">${esc(l.rawName)}<small>原单：${esc(l.rawQty)}</small></span></td><td><span class="arrow">→</span><b>${esc(l.name)}</b><span class="sku">${esc(l.sku)}</span><span class="conv">${esc(l.conversion)}</span></td><td><span class="qty ${isPending?'pending':''}">${qty}</span><span class="lineNote ${cls}">${esc(l.note)}</span></td></tr>`
+ }).join('')
+ let planHtml=''
+ if(s.plan){
+  planHtml=`<div class="planBlock"><h3>履约计划 · 自动匹配货源与生产</h3>${s.plan.allocations.map(a=>`<div class="alloc"><b>${esc(a.name)}</b><div class="sources">${a.sources.map(src=>`<span class="source ${src.type}"><b>${src.label}</b> ${nfmt(src.qty)}${esc(a.unit)}<small>${esc(src.doc)}${src.transit?' · '+esc(src.transit):''}</small></span>`).join('')}</div><span class="need">${nfmt(a.demand)}<small>${esc(a.unit)}</small></span></div>`).join('')}<div class="summaryStrip"><b>计调结论</b><span>${esc(s.plan.notes[0])}</span></div></div>`
+ }
+ const left=`<section class="panel"><div class="pHead"><h2><em>01</em>非标原单</h2><span class="badge amber">手写采购单 · 模拟扫描件</span></div><div class="pBody"><div class="paper"><pre>${esc(s.order.rawText)}</pre><span class="stamp">模拟扫描件 · 仅作演示</span></div><div class="voice">${convo}</div></div></section>`
+ const middle=`<section class="panel"><div class="pHead"><h2><em>02</em>标准订单</h2><span class="badge mint">${ok} / ${s.lines.length} 项已标准化</span></div><div class="pBody"><div class="tableWrap"><table class="lines"><thead><tr><th>客户原文</th><th>标准商品档案</th><th>确认数量与换算</th></tr></thead><tbody>${rows}</tbody></table></div>${s.status!=='draft'?`<div class="summaryStrip"><b>改单核对</b><span>马铃薯 25kg → 35kg（+10kg） · 大白菜 2袋 → 20kg · 其余品项不变</span></div>`:''}${planHtml}</div></section>`
+ let ai=''
+ if(s.status==='draft'){
+  ai=`<div class="aiTitle"><span class="aiIcon">✦</span><div><h3>还差 1 个包装规格，问清再入账</h3><p>4 个品项均已识别。大白菜只写“2袋”，重量不确定，不能凭空换算成公斤。</p></div></div><div class="miniStats"><div><b>4</b><span>原始品项识别</span></div><div><b class="m">3</b><span>可直接标准化</span></div><div><b class="a">1</b><span>待客户补充</span></div></div><div class="nextCard"><b>已自动追问</b><ol><li>大白菜每袋多少公斤？</li><li>收到回复前，该行不计入采购和库存。</li></ol></div><button class="btn primary" id="btnClarify">接收客户补充并标准化 →</button><p class="aiHint">模拟客户回复：<b>“${esc(s.supplement)}”</b>。系统会把加单合并到原行，并按袋重换算大白菜。</p>`
+ }else if(s.status==='ready'){
+  ai=`<div class="aiTitle"><span class="aiIcon">✦</span><div><h3>4 个品项全部标准化，可以进入计调</h3><p>客户俗称已映射到标准商品；增量和袋重已换算，未新增重复需求。</p></div></div><div class="miniStats"><div><b>4</b><span>标准订单行</span></div><div><b class="m">0</b><span>待补充项</span></div><div><b>3</b><span>标准商品 SKU</span></div></div><div class="nextCard"><b>确认后将生成</b><ol><li>主仓预留：马铃薯20kg、番茄15kg、大白菜20kg</li><li>二号仓调拨：马铃薯15kg，约25分钟到仓</li><li>中央厨房生产工单：鸡腿饭900份</li></ol></div><button class="btn primary" id="btnConfirm">确认订单并生成计调计划 →</button><p class="aiHint">所有操作只写入隔离的模拟工作台账本，不改动现有业务库。</p>`
+ }else{
+  ai=`<div class="aiTitle"><span class="aiIcon">✦</span><div><h3>订单履约中，当前没有异常</h3><p>原料与生产任务已按单锁定。正常履约可以继续；接下来演示同一订单遭遇突发退单时怎样处置。</p></div></div><div class="miniStats"><div><b>4/4</b><span>品项已配齐货源</span></div><div><b class="m">15kg</b><span>二号仓在途调拨</span></div><div><b>900</b><span>成品计划份数</span></div></div><div class="nextCard"><b>此刻的实物流转</b><ol><li>马铃薯、大白菜在原料仓待领用。</li><li>番茄15kg已切配，冷藏待配。</li><li>鸡腿饭已熟制500份待发、300份在途，尾批100份尚未投料。</li></ol></div><button class="btn danger" id="btnCancel">⚠ 模拟异常：学校下午放假并退单</button><p class="aiHint">点击后立即冻结该订单并生成逐批处置方案；不会自动处置，须经模拟审批后执行。</p>`
+ }
+ const right=`<section class="panel aiPanel"><div class="pHead"><h2><em>AI</em>计调决策</h2><span class="badge ${s.status==='fulfilling'?'mint':'blue'}">${s.status==='fulfilling'?'可解释 · 实时联动':'模拟演示'}</span></div><div class="pBody aiBox">${ai}</div></section>`
+ return `<div class="intake">${left}${middle}${right}</div>`+auditList(s.log)
+}
+
+const actionNames={cancel_unproduced:'撤销未投料',return_reallocate:'回库转配',coldchain_transfer:'冷链限时转配',finished_redirect:'成品定向转配',transit_reroute:'在途改道'}
+function renderException(){
+ const s=d,inc=s.incident,t=inc.totals,closed=s.status==='closed',approved=closed||s.status==='approved'
+ const heroCls=closed?'closed':approved?'approved':''
+ const stateText=closed?'处置已完成':approved?'已批准，等待执行':'待模拟审批'
+ const metrics=`<div class="metrics">
+  <div class="metric exposure"><span>订单暴露成本（模拟）</span><b>${money(t.exposure)}</b><small>原料账面 ${money(t.rawBookValue)} + 成品900份×¥${finishedCost()}（含未投料尾批）</small></div>
+  <div class="metric avoid"><span>直接避免的新增投入</span><b>${money(t.avoided)}</b><small>100份尚未领料、未投料 · 撤排工单，不产生实物</small></div>
+  <div class="metric save"><span>${closed?'已挽回价值':'可挽回价值（测算）'}</span><b>${money(t.recovered)}</b><small>原料70kg全部匹配 · 成品800份全部找到合规接收方<br>与避免投入合计 <strong style="color:#8ff5e5;font-weight:600">${money(t.savedTotal)}</strong></small></div>
+  <div class="metric loss"><span>${closed?'最终净损失':'预计净损失'}</span><b>${money(t.loss)}</b><small>半成品折价与成品回收折让 · 价值回收率 ${t.recoveryRate}%</small></div>
+ </div>`
+ const physical=inc.plans.filter(p=>p.kind!=='unproduced')
+ const stages=[0,1,2,3,4].map(i=>{
+  const ps=inc.plans.filter(p=>stageNo(p.stage)===i)
+  if(!ps.length)return ''
+  const units=[...new Set(ps.map(p=>p.unit))],total=ps.reduce((a,p)=>a+p.qty,0)
+  return `<div class="stageCard s${i}"><h4>${esc(stageLabel(i))}</h4><div class="big">${nfmt(total)}<small>${esc(units.join(' / '))}</small></div>${ps.map(p=>`<div class="stageItem"><span>${esc(p.name)} · ${esc(p.unit==='kg'?'原料':'成品')}</span><b>${nfmt(p.qty)}${esc(p.unit)}</b></div>`).join('')}<span class="act">${esc(ps.length===1?actionNames[ps[0].action]:'分批回库转配')}</span></div>`
+ }).join('')
+ const pendingCount=physical.filter(p=>p.status==='proposed').length
+ let decision=''
+ if(s.status==='review'){
+  decision=`<div class="decisionBar"><div class="hint"><b>下一步：模拟审批放行</b><small>${physical.length} 个实物批次待审批 · 1 个未投料尾批已自动撤排。半成品、成品和在途改道必须经食品安全负责人与调度主管共同放行，系统不会擅自转配。</small></div><div class="acts"><button class="btn primary" id="btnApprove">✓ 模拟审批：批准全部处置方案</button></div></div>`
+ }else if(s.status==='approved'){
+  decision=`<div class="decisionBar"><div class="hint"><b>审批通过，等待执行</b><small>执行后将回写批次台账、释放学校预留、生成定向转配单，并更新在途车辆目的地与预计到达时间。</small></div><div class="acts"><button class="btn primary" id="btnExecute">▶ 执行处置并更新台账</button></div></div>`
+ }else{
+  decision=`<div class="decisionBar done"><div class="hint"><b>✓ 处置执行完成 · 结果已回写隔离台账</b><small>未投料尾批已撤排；原料、半成品、成品与在途车辆均已重新分配。往下可查看处置报告和每批执行记录。</small></div><div class="acts"><a class="btn primary" href="#report">查看处置报告 ↓</a><a class="btn ghost" href="/command" target="_blank" rel="noopener">🗺 打开三维园区地图 ↗</a><button class="btn ghost" id="btnAgain">重新播放</button></div></div>`
+ }
+ const cards=inc.plans.map(planCard).join('')
+ let report=''
+ if(closed&&inc.result){
+  const r=inc.result
+  report=`<section class="report" id="report"><div class="reportHead"><div><p class="eyebrow">DISPOSITION REPORT</p><h2>退单处置报告</h2><p>${esc(s.order.customer)} · ${esc(inc.id)} · 执行完成 ${esc(r.at)} · 全部为模拟结算数据</p></div><span class="reportBadge">已执行 · 批次台账已更新</span></div><div class="reportGrid">
+   <div class="reportCol"><h3>货去哪了 · 按接收方汇总</h3><div class="destReport">${r.byRecipient.map(x=>`<div><b>${esc(x.recipient)}</b><span>${esc(x.items.join('、'))}</span><em>${money(x.recovery)}</em></div>`).join('')}</div></div>
+   <div class="reportCol"><h3>价值账 · 模拟成本口径</h3><ul class="savedList"><li><span>订单原预计投入成本</span><b>${money(r.exposure)}</b></li><li><span>撤销未投料尾批，避免新增投入</span><b class="ok">+ ${money(r.avoided)}</b></li><li><span>标准原料转配回收（马铃薯、大白菜）</span><b class="ok">+ ${money(174)}</b></li><li><span>半成品折价回收（番茄15kg）</span><b class="ok">+ ${money(99)}</b></li><li><span>成品定向转配回收（800份）</span><b class="ok">+ ${money(7232)}</b></li><li><span>最终净损失（折价与回收折让）</span><b style="color:#ffb3a4">${money(r.loss)}</b></li></ul></div>
+   <div class="reportCol"><h3>实物去向确认</h3><ul class="savedList"><li><span>原料重新分配</span><b>${nfmt(r.rawReallocatedKg)} kg</b></li><li><span>成品合规转配</span><b>${nfmt(r.finishedRedirected)} 份</b></li><li><span>未投料尾批已撤排</span><b>${nfmt(r.unproducedCancelled)} 份</b></li><li><span>实物报废 / 污染</span><b class="ok">0 kg / 0 份</b></li><li><span>综合价值回收率</span><b class="ok">${r.recoveryRate}%</b></li></ul></div>
+  </div></section>`
+ }
+ const allLogs=[...s.log,...inc.log]
+ return `<div class="incidentHero ${heroCls}"><div class="warnIcon">${closed?'✓':'!'}</div><div class="heroMain"><div class="inMeta">异常事件 ${esc(inc.id)} · 逻辑时间 ${esc(inc.receivedAt)} · ${esc(inc.source)}</div><h2>${esc(inc.title)}</h2><p>${esc(inc.notice)}</p></div><div class="heroSide"><span class="badge ${closed?'mint':approved?'amber':'red'}">${stateText}</span><span class="badge">${inc.frozen.length} 项在途任务已冻结</span></div></div>
+ <div class="summaryStrip" style="margin:0 0 13px"><b>收到通知即冻结</b>${inc.frozen.map(f=>`<span>${esc(f.name)}：${esc(f.detail)} → <b style="color:#ffd59a">${esc(f.result)}</b></span>`).join('')}</div>
+ ${metrics}<div class="stageBoard" aria-label="分阶段货物盘点">${stages}</div>${decision}<div class="plansGrid">${cards}</div>${report}${auditList(allLogs)}`
+}
+function finishedCost(){return 12}
+function stageNo(stage){return ['未采购／未投料','已采购未加工','已切配','已烹饪','已装车／在途'].indexOf(stage)}
+function stageLabel(i){return ['未采购／未投料','已采购未加工','已切配','已烹饪','已装车／在途'][i]}
+function planCard(p){
+ const un=p.kind==='unproduced',executed=p.status==='executed',approved=p.status==='approved'
+ const st=executed?'executed':un?'unproduced':p.priority==='urgent'?'urgent':''
+ const badge=un?'<span class="badge mint">自动撤排 · 无需审批</span>':executed?'<span class="badge mint">✓ 已执行</span>':approved?'<span class="badge amber">已模拟批准</span>':'<span class="badge red">待模拟审批</span>'
+ const meta=un?`<div class="lotMeta"><div><span>生产工单</span><b>${esc(p.batch)}</b></div><div><span>状态</span><b>尚未领料 · 未投料</b></div><div><span>账面预算</span><b>${money(p.bookValue)}</b></div></div>`:`<div class="lotMeta"><div><span>批次 / 工单</span><b>${esc(p.batch)}</b></div><div><span>当前地点</span><b>${esc(p.location)}</b></div><div><span>阶段</span><b>${esc(p.stage)}</b></div><div class="wide"><span>贮存与时限</span><b>${esc(p.storage)} · ${esc(p.safeUntil)}</b></div><div class="wide"><span>批次状态</span><b>${esc(p.quality)}</b></div></div>`
+ if(un){
+  return `<article class="planCard ${st}" data-plan="${esc(p.id)}"><div class="planTop"><div><span class="planId">${esc(p.id)} · 需求撤排</span><h3>鸡腿饭 ${nfmt(p.qty)}<small>份 · 不存在的货物不进入转配池</small></h3></div>${badge}</div><div class="planBody">${meta}<div class="actionLine"><span class="actionTag warn">撤销未投产尾批</span><strong>直接停止未来投入</strong></div><div class="dests"><div class="dest"><div class="who">没有实物出库 · 只释放需求 <small>虚拟处置</small></div><span class="share">${money(p.recovery)}</span><div class="why">撤销尚未领料、未投料的100份生产计划，直接节省未来食材、人工与能耗投入；不生成虚假的库存或转配数量。</div><div class="facts"><span>避免投入 <b>${money(p.bookValue)}</b></span><span>回收率 <b>100%</b></span><span>实物报废 <b>0份</b></span></div></div></div><div class="requires">${p.requirements.map(r=>`<div>${esc(r)}</div>`).join('')}</div><div class="planFoot"><span>账面价值 <b>${money(p.bookValue)}</b></span><span class="none">避免损失 <b>+${money(p.recovery)}</b></span></div>${executed?`<div class="executedNote"><b>${esc(p.execution.at)} 已回写：</b>${esc(p.execution.note)}</div>`:''}</div></article>`
+ }
+ const urgency=p.priority==='urgent'?'<span class="actionTag warn">优先 · 在途时限</span>':''
+ const dests=p.allocations.map(a=>`<div class="dest"><div class="who">${esc(a.recipient)}<small>${esc(a.kind)} · ${a.transitMin}分钟 · ${esc(a.receiveBy)}前接收</small></div><span class="share">${nfmt(a.qty)} ${esc(a.unit)}</span><div class="why">${esc(a.reason)}</div><div class="facts"><span>${esc(a.temperature)}</span><span>${esc(a.valueLabel)}</span><span>回收 <b>${money(a.recovery)}</b></span></div></div>`).join('')
+ const reroute=p.reroute?`<div class="reroute"><b>在途改道：</b>${esc(p.reroute.from)} → ${esc(p.reroute.to)} · 原预计${esc(p.eta)}到校，改道预计 <b>${esc(p.reroute.newEta)}</b> 到达（模拟${p.reroute.transitMin}分钟）</div>`:''
+ const guard=p.rejected.length?`<details class="guard"><summary>已筛除 ${p.rejected.length} 个不合格候选 · 为什么不给他们</summary><ul>${p.rejected.map(r=>`<li><b>${esc(r.recipient)}</b><em>需求${nfmt(r.need)}${esc(r.unit)} · 未分配：</em>${esc(r.reason)}</li>`).join('')}</ul></details>`:''
+ const req=p.requirements.map((r,i)=>`<div class="${p.action==='finished_redirect'||p.action==='transit_reroute'?'':''}">${esc(r)}</div>`).join('')
+ return `<article class="planCard ${st}" data-plan="${esc(p.id)}"><div class="planTop"><div><span class="planId">${esc(p.id)} · 批次 ${esc(p.batch)}</span><h3>${esc(p.name)} ${nfmt(p.qty)}<small>${esc(p.unit)}${p.category?' · '+esc(p.category):''}</small></h3></div>${badge}</div><div class="planBody">${meta}<div class="actionLine">${urgency}<span class="actionTag">${esc(p.label)}</span></div>${reroute}<div class="dests">${dests||'<div class="dest"><div class="why">当前没有满足硬条件的确认需求，保留待质量评估或合规处置。</div></div>'}</div>${p.residual>0&&p.allocations.length?`<div class="nextCard"><b>仍有 ${nfmt(p.residual)}${esc(p.unit)} 未找到合格接收方</b>：不会自动转卖或捐赠，进入人工处置。</div>`:''}<div class="requires">${req}</div>${guard}<div class="planFoot"><span>账面 <b>${money(p.bookValue)}</b></span><span>${executed?'已挽回':'可挽回'} <b style="color:#73f0d2">${money(p.recovery)}</b></span><span class="${p.loss>0?'loss':'none'}">${p.loss>0?'折价损失':'无折价损失'} <b>${p.loss>0?'−'+money(p.loss):'¥0'}</b></span></div>${executed?`<div class="executedNote"><b>${esc(p.execution.at)} 已执行：</b>${esc(p.execution.note)}</div>`:''}</div></article>`
+}
+
+/* ---------- 手动操作 ---------- */
+async function act(action,msg){
+ if(busy||tourActive)return
+ busy=true;render()
+ try{const r=await api(action);d=r;toast(msg||'已更新');return r}catch(e){toast(e.message)}finally{busy=false;render()}
+}
+$('content').addEventListener('click',e=>{
+ const id=e.target.closest('button')?.id
+ if(id==='btnClarify')act('clarify','客户补充已合并：按每袋10公斤换算，原单已更新')
+ if(id==='btnConfirm')act('confirm','已确认标准订单 · 主仓预留、调拨和生产任务已生成')
+ if(id==='btnCancel')act('cancel','异常已登记：订单冻结，逐批处置方案已生成，等待模拟审批')
+ if(id==='btnApprove')act('approve','模拟审批通过 · 5个实物批次已放行，等待执行')
+ if(id==='btnExecute')act('execute','处置执行完成 · 批次去向与价值结果已回写')
+ if(id==='btnAgain')startTour()
+})
+$('btnReset').onclick=()=>act('reset','已从头开始：回到待客户补充的手写订单')
+$('btnTour').onclick=()=>startTour()
+// 可选的现场画面：仅在用户主动展开时加载，避免拖慢业务工作台。
+$('twinPanel').addEventListener('toggle',()=>{$('twinFrame').src=$('twinFrame').getAttribute('src')||'/command#air'})
+document.querySelector('.twinLinks').onclick=e=>{const b=e.target.closest('button[data-scene]');if(!b)return;const frame=$('twinFrame');frame.src='/command#'+b.dataset.scene}
+
+/* ---------- 一键演示 ---------- */
+const tourSteps=['非标原单','AI 标准化','确认计调','突发退单','批次处置','审批执行','挽回结果']
+let tourRun=0,tourPaused=false,tourActive=false
+$('tourSteps').innerHTML=tourSteps.map((x,i)=>`<i data-step="${i}"><b>${i+1}</b>${x}</i>`).join('')
+function tourPaint(step,title,text,tone=''){
+ $('tourTitle').textContent=title;$('tourText').textContent=text;$('tour').dataset.tone=tone
+ document.querySelectorAll('#tourSteps i').forEach((el,i)=>{const done=tone==='done'||i<step;el.className=done?'done':i===step?'now':'';el.querySelector('b').textContent=done?'✓':String(i+1)})
+ $('tourCount').textContent=tone==='done'?'完成 7 / 7':`${step+1} / 7`
+}
+function tourPause(paused){tourPaused=paused;$('tour').dataset.paused=String(paused);$('tourPause').textContent=paused?'继续导览':'暂停导览'}
+function tourWait(ms,run){
+ return new Promise(resolve=>{let remain=ms,last=performance.now();function tick(){if(run!==tourRun||!tourActive)return resolve(false);const now=performance.now();if(!tourPaused)remain-=now-last;last=now;if(remain<=0)return resolve(true);setTimeout(tick,80)}tick()})
+}
+async function startTour(){
+ const run=++tourRun;tourActive=true;busy=true;tourPaused=false;window.scrollTo({top:0,behavior:'smooth'});$('tour').hidden=false;document.body.classList.add('tourMode','touring');tourPause(false);$('tourReplay').disabled=true;$('tourPause').disabled=false
+ try{
+  tourPaint(0,'正在准备隔离演示…','重置模拟工作台，载入永联学校的手写采购单。本机其他业务数据不会受到影响。')
+  d=await api('reset');render()
+  if(run!==tourRun||!await tourWait(900,run))return
+  tourPaint(0,'① 非标原单到达：一张手写单，四个品项','学校发来手写采购单：土豆50斤、西红柿30斤、大白菜2袋、鸡腿饭900份。AI 已将俗称匹配为标准商品，但大白菜只写“2袋”——缺每袋重量，必须追问，不能凭空换算。')
+  if(!await tourWait(4300,run))return
+  d=await api('clarify');render()
+  if(run!==tourRun||!await tourWait(600,run))return
+  tourPaint(1,'② AI 合并改单并标准化：4 / 4 项完成','客户回复“土豆再加二十斤，大白菜每袋10公斤”。系统把增量合并到原行：马铃薯由25kg变为35kg，大白菜按2袋×10kg换算为20kg；番茄15kg、鸡腿饭900份保持不变，没有重复建行。')
+  if(!await tourWait(5200,run))return
+  d=await api('confirm');render()
+  if(run!==tourRun||!await tourWait(600,run))return
+  tourPaint(2,'③ 确认订单：自动核库、调拨、排产','主仓现货预留65kg，马铃薯缺口15kg由二号仓同城调拨，中央厨房生成鸡腿饭900份生产工单。此时订单正常履约，库存和任务已经按单预留。')
+  if(!await tourWait(5600,run))return
+  d=await api('cancel');render()
+  if(run!==tourRun||!await tourWait(600,run))return
+  tourPaint(3,'④ 学校临时放假：立即冻结，按阶段盘点实物','学校下午起放假并取消整单。系统停止尾批投料、暂停发车并保持车辆保温。此刻：100份尚未投料；另有原料70kg、已烹饪500份、在途300份，必须按各自保质与安全条件分别处置。','warn')
+  if(!await tourWait(4300,run))return
+  tourPaint(4,'⑤ 逐批匹配：这批货应该给谁','未投料直接撤排；标准原料回库转给确认缺口；已切配番茄只能在质检放行后冷链限时转配；熟制成品只给白名单接收方；在途300份通知司机改道。系统同时筛除超时、菜单不适配或未确认的候选。')
+  if(!await tourWait(7600,run))return
+  d=await api('approve');render()
+  if(run!==tourRun||!await tourWait(500,run))return
+  tourPaint(5,'⑥ 模拟审批放行：安全责任不能被自动化绕过','普通原料由调度主管审批；半成品、成品转配和在途改道须食品安全负责人与调度主管共同放行。当前为模拟审批，批准后才能生成转配单、改道指令与批次交接记录。')
+  if(!await tourWait(4500,run))return
+  d=await api('execute');render()
+  if(run!==tourRun)return
+  const r=d.incident.result
+  tourPaint(6,'✓ 执行完成：所有实物都有新去向','原料70kg全部重新分配，成品800份全部由合规接收方确认接收，100份未投料尾批直接撤排，没有实物报废。模拟挽回与避免损失 '+money(r.avoided+r.recovered)+'，净损失 '+money(r.loss)+'，价值回收率 '+r.recoveryRate+'%。可在下方逐批查看批次、接收方、审批和执行留痕。','done')
+  tourActive=false;toast('一单到底演示完成 · 结果已回写在隔离演示账本，可重播或继续手动操作')
+ }catch(e){if(run===tourRun){tourActive=false;tourPaint(0,'演示中断',e.message+'。请点击「重播」重试。','warn')}}
+ finally{if(run===tourRun){tourActive=false;busy=false;tourPaused=false;document.body.classList.remove('touring');$('tourPause').disabled=true;$('tourPause').textContent='演示完成';$('tourReplay').disabled=false;render()}}
+}
+$('tourPause').onclick=()=>{if(tourActive)tourPause(!tourPaused)}
+$('tourReplay').onclick=()=>startTour()
+
+async function init(){
+ // 普通入口每次都从一张全新的手写订单开始，避免上次的最终报告残留让人以为“点进去没有内容”。
+ // 只有从首页点“一键演示”才自动播放；需要查看上次结果时可使用 ?resume=1。
+ try{d=(!tourRequested&&!resumeRequested)?await api('reset'):await api('get');render();if(tourRequested&&!tourStarted){tourStarted=true;startTour()}}catch(e){$('statusLabel').textContent='无法连接工作台';$('statusNote').textContent=e.message}}
+init()
+</script>
+</body>
+</html>

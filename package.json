@@ -1,0 +1,14 @@
+{
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.0",
+    "read-excel-file": "^9.3.27",
+    "three": "^0.187.0"
+  },
+  "scripts": {
+    "build": "cd foodflow && node build.mjs",
+    "start": "node foodflow/server.mjs",
+    "test": "cd foodflow && node journey-test.mjs",
+    "build:public": "npm run build && node foodflow/public-build.mjs"
+  }
+}
